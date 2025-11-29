@@ -1,0 +1,17 @@
+class AssetsImages {
+  static const String baseImagePath = 'assets/images/';
+  static const String baseSvgPath = 'assets/svgs/';
+}
+
+class PngImages {
+  static const String doctorImage =
+      '${AssetsImages.baseImagePath}doctor_image.png';
+  static const String splashScreen =
+      '${AssetsImages.baseImagePath}splash_screen.png';
+}
+
+class SvgImages {
+  static const String docLogo = '${AssetsImages.baseSvgPath}doc.svg';
+  static const String docDocLogo =
+      '${AssetsImages.baseSvgPath}docdoc_logo_opacity.svg';
+}
