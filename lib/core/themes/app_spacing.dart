@@ -14,6 +14,8 @@ abstract class AppSpacing {
   static double get s24 => 24.h;
   static double get s28 => 28.h;
   static double get s32 => 32.h;
+  static double get s35 => 35.h;
+  static double get s37 => 37.h;
   static double get s40 => 40.h;
   static double get s48 => 48.h;
 

@@ -6,6 +6,7 @@ class AssetsImages {
 class PngImages {
   static const String doctorImage =
       '${AssetsImages.baseImagePath}doctor_image.png';
+  static const String doctorImg = '${AssetsImages.baseImagePath}dr.png';
   static const String splashScreen =
       '${AssetsImages.baseImagePath}splash_screen.png';
 }
@@ -18,4 +19,3 @@ class SvgImages {
   static const String facebook = '${AssetsImages.baseSvgPath}facebook.svg';
   static const String apple = '${AssetsImages.baseSvgPath}apple.svg';
 }
-

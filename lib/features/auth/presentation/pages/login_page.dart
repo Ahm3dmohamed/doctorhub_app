@@ -1,9 +1,10 @@
 import 'package:doctorhub_app/core/themes/app_spacing.dart';
 import 'package:doctorhub_app/core/themes/colors.dart';
 import 'package:doctorhub_app/features/auth/presentation/cubit/login_cubit.dart';
+import 'package:doctorhub_app/features/auth/presentation/cubit/login_state.dart';
+import 'package:doctorhub_app/features/auth/presentation/widgets/auth_header.dart';
+import 'package:doctorhub_app/features/auth/presentation/widgets/auth_primary_button.dart';
 import 'package:doctorhub_app/features/auth/presentation/widgets/email_field.dart';
-import 'package:doctorhub_app/features/auth/presentation/widgets/login_button.dart';
-import 'package:doctorhub_app/features/auth/presentation/widgets/login_header.dart';
 import 'package:doctorhub_app/features/auth/presentation/widgets/password_field.dart';
 import 'package:doctorhub_app/features/auth/presentation/widgets/remember_me_row.dart';
 import 'package:doctorhub_app/features/auth/presentation/widgets/sign_up_section.dart';
@@ -61,33 +62,50 @@ class _LoginPageState extends State<LoginPage> {
               padding: AppSpacing.outerPadding,
               child: Form(
                 key: _formKey,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    SizedBox(height: AppSpacing.s20),
-                    const LoginHeader(),
-                    SizedBox(height: AppSpacing.s32),
-                    EmailField(controller: _emailController),
-                    SizedBox(height: AppSpacing.s16),
-                    PasswordField(controller: _passwordController),
-                    SizedBox(height: AppSpacing.s16),
-                    const RememberMeRow(),
-                    SizedBox(height: AppSpacing.s32),
-                    LoginButton(
-                      onPressed: () {
-                        if (_formKey.currentState?.validate() ?? false) {
-                          // UI Form Validated - Ready for authentication integration
-                        }
-                      },
-                    ),
-                    SizedBox(height: AppSpacing.s32),
-                    const SocialLoginSection(),
-                    SizedBox(height: AppSpacing.s32),
-                    const Center(child: SignUpSection()),
-                    SizedBox(height: AppSpacing.s24),
-                    const Center(child: TermsWidget()),
-                    SizedBox(height: AppSpacing.s16),
-                  ],
+                child: BlocBuilder<LoginCubit, LoginState>(
+                  buildWhen: (previous, current) =>
+                      previous.isPasswordVisible != current.isPasswordVisible,
+                  builder: (context, state) {
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        SizedBox(height: AppSpacing.s32),
+                        const AuthHeader(
+                          title: 'Welcome Back',
+                          subtitle:
+                              "We're excited to have you back, can't wait to see what you've been up to since you last logged in.",
+                        ),
+                        SizedBox(height: AppSpacing.s35),
+                        EmailField(controller: _emailController),
+                        SizedBox(height: AppSpacing.s24),
+                        PasswordField(
+                          controller: _passwordController,
+                          isVisible: state.isPasswordVisible,
+                          onToggleVisibility: () => context
+                              .read<LoginCubit>()
+                              .togglePasswordVisibility(),
+                        ),
+                        SizedBox(height: AppSpacing.s20),
+                        const RememberMeRow(),
+                        SizedBox(height: AppSpacing.s37),
+                        AuthPrimaryButton(
+                          label: 'Log In',
+                          onPressed: () {
+                            if (_formKey.currentState?.validate() ?? false) {
+                              // UI Form Validated - Ready for authentication integration
+                            }
+                          },
+                        ),
+                        SizedBox(height: AppSpacing.s37),
+                        const SocialLoginSection(),
+                        SizedBox(height: AppSpacing.s32),
+                        const Center(child: SignUpSection()),
+                        SizedBox(height: AppSpacing.s28),
+                        const Center(child: TermsWidget()),
+                        SizedBox(height: AppSpacing.s16),
+                      ],
+                    );
+                  },
                 ),
               ),
             ),
