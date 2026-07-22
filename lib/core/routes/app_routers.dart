@@ -1,5 +1,5 @@
 import 'package:doctorhub_app/core/routes/routes.dart';
-import 'package:doctorhub_app/features/auth/login/ui/login_screen.dart';
+import 'package:doctorhub_app/features/auth/presentation/pages/login_page.dart';
 import 'package:doctorhub_app/features/onboarding/ui/onboarding_screen.dart';
 import 'package:flutter/material.dart';
 
@@ -11,7 +11,7 @@ class AppRouters {
         return MaterialPageRoute(builder: (_) => const OnBoardingScreen());
 
       case Routes.login:
-        return MaterialPageRoute(builder: (_) => const LoginScreen());
+        return MaterialPageRoute(builder: (_) => const LoginPage());
 
       default:
         return MaterialPageRoute(
