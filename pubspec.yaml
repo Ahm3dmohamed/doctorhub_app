@@ -80,6 +80,8 @@ dev_dependencies:
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
   flutter_lints: ^5.0.0
+  # generates native launcher icons for all platforms
+  flutter_launcher_icons: ^0.14.3
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -122,3 +124,32 @@ flutter:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
+
+# ─── App Launcher Icons ───────────────────────────────────────────────────────
+# Generates native icons for Android, iOS, web, Windows, macOS, Linux.
+# Run:  dart run flutter_launcher_icons
+flutter_launcher_icons:
+  android: true
+  ios: true
+  web:
+    generate: true
+  windows:
+    generate: true
+  macos:
+    generate: true
+
+  # ── Light mode / default icon ──────────────────────────────────────────────
+  image_path: "assets/images/app_icon.png"
+
+  # ── Android adaptive icon (API 26+) — light mode ──────────────────────────
+  adaptive_icon_background: "#FFFFFF"
+  adaptive_icon_foreground: "assets/images/app_icon.png"
+
+  # ── Android adaptive icon — dark mode (Android 13 / API 33+) ─────────────
+  adaptive_icon_dark_background: "#0A0D12"
+  adaptive_icon_dark_foreground: "assets/images/app_icon.png"
+
+  # ── iOS dark mode icon (iOS 13+) ──────────────────────────────────────────
+  image_path_ios: "assets/images/app_icon.png"
+  image_path_ios_dark: "assets/images/app_icon.png"
+  remove_alpha_ios: true  # Required for Apple App Store submission

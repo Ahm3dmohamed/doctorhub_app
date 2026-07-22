@@ -1,3 +1,4 @@
+import 'package:doctorhub_app/core/routes/routes.dart';
 import 'package:doctorhub_app/core/themes/app_spacing.dart';
 import 'package:doctorhub_app/features/auth/presentation/cubit/register_cubit.dart';
 import 'package:doctorhub_app/features/auth/presentation/cubit/register_state.dart';
@@ -11,6 +12,8 @@ import 'package:doctorhub_app/features/auth/presentation/widgets/social_login_se
 import 'package:doctorhub_app/features/auth/presentation/widgets/terms_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../../../../core/utils/extensions/navigation.dart';
 
 /// Composable Register form widget.
 /// Wires all shared and register-specific widgets using [RegisterCubit] for UI state.
@@ -75,7 +78,7 @@ class RegisterForm extends StatelessWidget {
                 label: 'Create Account',
                 onPressed: () {
                   if (formKey.currentState?.validate() ?? false) {
-                    // UI Form Validated - Ready for registration integration
+                    context.pushReplacementNamed(Routes.home);
                   }
                 },
               ),

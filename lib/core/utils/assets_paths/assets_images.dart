@@ -9,6 +9,8 @@ class PngImages {
   static const String doctorImg = '${AssetsImages.baseImagePath}dr.png';
   static const String splashScreen =
       '${AssetsImages.baseImagePath}splash_screen.png';
+  static const String femaleBanner =
+      '${AssetsImages.baseImagePath}f_doctor.png';
 }
 
 class SvgImages {

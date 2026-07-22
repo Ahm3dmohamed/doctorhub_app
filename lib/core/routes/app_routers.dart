@@ -5,8 +5,14 @@ import 'package:doctorhub_app/features/auth/presentation/pages/forgot_password_p
 import 'package:doctorhub_app/features/auth/presentation/pages/login_page.dart';
 import 'package:doctorhub_app/features/auth/presentation/pages/otp_verification_page.dart';
 import 'package:doctorhub_app/features/auth/presentation/pages/register_page.dart';
+import 'package:doctorhub_app/features/book_appointment/presentation/pages/book_appointment_page.dart';
+import 'package:doctorhub_app/features/home/presentation/pages/home_page.dart';
+import 'package:doctorhub_app/features/inbox/presentation/pages/inbox_page.dart';
 import 'package:doctorhub_app/features/onboarding/ui/onboarding_screen.dart';
+import 'package:doctorhub_app/features/profile/presenation/pages/profile_page.dart';
 import 'package:flutter/material.dart';
+
+import '../../features/search/presentation/pages/search.dart';
 
 class AppRouters {
   // late final Object? arguments;
@@ -32,6 +38,17 @@ class AppRouters {
 
       case Routes.faceId:
         return MaterialPageRoute(builder: (_) => const FaceIdPage());
+
+      case Routes.home:
+        return MaterialPageRoute(builder: (_) => const HomePage());
+      case Routes.profile:
+        return MaterialPageRoute(builder: (_) => const ProfilePage());
+      case Routes.inbox:
+        return MaterialPageRoute(builder: (_) => const InboxPage());
+      case Routes.bookAppointment:
+        return MaterialPageRoute(builder: (_) => const BookAppointmentPage());
+      case Routes.search:
+        return MaterialPageRoute(builder: (_) => const SearchPage());
 
       default:
         return MaterialPageRoute(

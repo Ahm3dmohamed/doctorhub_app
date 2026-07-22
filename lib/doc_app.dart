@@ -22,7 +22,7 @@ class DocApp extends StatelessWidget {
             scaffoldBackgroundColor: AppColors.scaffoldBackgroundColor,
           ),
           debugShowCheckedModeBanner: false,
-          initialRoute: Routes.onBoarding,
+          initialRoute: Routes.home,
           onGenerateRoute: appRouters.generateRoute,
         );
       },

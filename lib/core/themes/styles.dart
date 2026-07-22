@@ -40,7 +40,7 @@ abstract class TextStyles {
 
   static final TextStyle font14DarkBlueMedium = GoogleFonts.inter(
     fontSize: 14.sp,
-    fontWeight: FontWeight.w500,
+    fontWeight: FontWeight.w600,
     color: AppColors.textPrimary,
   );
 
@@ -72,7 +72,7 @@ abstract class TextStyles {
 
   static final TextStyle font12BlueSemiBold = GoogleFonts.inter(
     fontSize: 12.sp,
-    fontWeight: FontWeight.w600,
+    fontWeight: FontWeight.w400,
     color: AppColors.primaryColor,
   );
 }
