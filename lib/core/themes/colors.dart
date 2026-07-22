@@ -1,9 +1,22 @@
 import 'package:flutter/material.dart';
 
 class AppColors {
-  static const Color primaryColor = Color(0xff247CFF);
-  static const Color grayColor = Color(0xff757575);
-  static const Color scaffoldBackgroundColor = Color(0xffF9F9F9);
+  static const Color primaryColor = Color(0xFF247CFF);
+  static const Color primaryHover = Color(0xFF1E6BE3);
+  static const Color grayColor = Color(0xFF757575);
+  static const Color subtleText = Color(0xFF9E9E9E);
+  static const Color scaffoldBackgroundColor = Color(0xFFFDFDFD);
+
+  static const Color inputFillColor = Color(0xFFF8F9FD);
+  static const Color inputBorderColor = Color(0xFFE0E0E0);
+  static const Color inputFocusedBorderColor = Color(0xFF247CFF);
+  static const Color inputErrorBorderColor = Color(0xFFFF4D4F);
+
+  static const Color socialButtonBg = Color(0xFFF8F9FD);
+  static const Color socialButtonBorder = Color(0xFFE8ECF4);
+
+  static const Color textPrimary = Color(0xFF242424);
+  static const Color textSecondary = Color(0xFF757575);
 
   static const MaterialColor _vividGreen = MaterialColor(0xFF94EC97, {
     10: Color(0xFFE0FDE1),
@@ -51,12 +64,8 @@ class AppColors {
   });
 
   static MaterialColor get white => _white;
-
   static MaterialColor get mainColor => _mainColor;
-
   static MaterialColor get black => _black;
-
   static Color get transparent => Colors.transparent;
-
   static MaterialColor get vividGreen => _vividGreen;
 }

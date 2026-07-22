@@ -14,4 +14,8 @@ class SvgImages {
   static const String docLogo = '${AssetsImages.baseSvgPath}doc.svg';
   static const String docDocLogo =
       '${AssetsImages.baseSvgPath}docdoc_logo_opacity.svg';
+  static const String google = '${AssetsImages.baseSvgPath}google.svg';
+  static const String facebook = '${AssetsImages.baseSvgPath}facebook.svg';
+  static const String apple = '${AssetsImages.baseSvgPath}apple.svg';
 }
+

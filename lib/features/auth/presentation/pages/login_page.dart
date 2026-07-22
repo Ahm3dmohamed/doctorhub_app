@@ -1,0 +1,99 @@
+import 'package:doctorhub_app/core/themes/app_spacing.dart';
+import 'package:doctorhub_app/core/themes/colors.dart';
+import 'package:doctorhub_app/features/auth/presentation/cubit/login_cubit.dart';
+import 'package:doctorhub_app/features/auth/presentation/widgets/email_field.dart';
+import 'package:doctorhub_app/features/auth/presentation/widgets/login_button.dart';
+import 'package:doctorhub_app/features/auth/presentation/widgets/login_header.dart';
+import 'package:doctorhub_app/features/auth/presentation/widgets/password_field.dart';
+import 'package:doctorhub_app/features/auth/presentation/widgets/remember_me_row.dart';
+import 'package:doctorhub_app/features/auth/presentation/widgets/sign_up_section.dart';
+import 'package:doctorhub_app/features/auth/presentation/widgets/social_login_section.dart';
+import 'package:doctorhub_app/features/auth/presentation/widgets/terms_widget.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+class LoginPage extends StatefulWidget {
+  const LoginPage({super.key});
+
+  @override
+  State<LoginPage> createState() => _LoginPageState();
+}
+
+class _LoginPageState extends State<LoginPage> {
+  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+  final TextEditingController _emailController = TextEditingController();
+  final TextEditingController _passwordController = TextEditingController();
+
+  bool _isMounted = false;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        setState(() {
+          _isMounted = true;
+        });
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _emailController.dispose();
+    _passwordController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocProvider<LoginCubit>(
+      create: (context) => LoginCubit(),
+      child: Scaffold(
+        backgroundColor: AppColors.scaffoldBackgroundColor,
+        body: SafeArea(
+          child: AnimatedOpacity(
+            opacity: _isMounted ? 1.0 : 0.0,
+            duration: const Duration(milliseconds: 400),
+            curve: Curves.easeOut,
+            child: SingleChildScrollView(
+              physics: const BouncingScrollPhysics(),
+              padding: AppSpacing.outerPadding,
+              child: Form(
+                key: _formKey,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SizedBox(height: AppSpacing.s20),
+                    const LoginHeader(),
+                    SizedBox(height: AppSpacing.s32),
+                    EmailField(controller: _emailController),
+                    SizedBox(height: AppSpacing.s16),
+                    PasswordField(controller: _passwordController),
+                    SizedBox(height: AppSpacing.s16),
+                    const RememberMeRow(),
+                    SizedBox(height: AppSpacing.s32),
+                    LoginButton(
+                      onPressed: () {
+                        if (_formKey.currentState?.validate() ?? false) {
+                          // UI Form Validated - Ready for authentication integration
+                        }
+                      },
+                    ),
+                    SizedBox(height: AppSpacing.s32),
+                    const SocialLoginSection(),
+                    SizedBox(height: AppSpacing.s32),
+                    const Center(child: SignUpSection()),
+                    SizedBox(height: AppSpacing.s24),
+                    const Center(child: TermsWidget()),
+                    SizedBox(height: AppSpacing.s16),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
