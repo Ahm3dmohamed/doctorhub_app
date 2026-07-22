@@ -14,9 +14,9 @@ class DoctorImageAndText extends StatelessWidget {
         SvgPicture.asset(SvgImages.docDocLogo),
 
         Container(
-          foregroundDecoration: BoxDecoration(
+          foregroundDecoration: const BoxDecoration(
             gradient: LinearGradient(
-              colors: [Colors.white, Colors.white.withOpacity(0.0)],
+              colors: [Colors.white, Colors.transparent],
               begin: Alignment.bottomCenter,
               end: Alignment.topCenter,
               stops: [0.14, 0.4],
@@ -25,13 +25,12 @@ class DoctorImageAndText extends StatelessWidget {
           child: Image.asset(PngImages.doctorImage),
         ),
         Positioned(
-          bottom: 80.h,
+          bottom: 30.h,
           right: 0,
           left: 0,
-          height: 1.4,
           child: Text(
             'Find Your Desired\nDoctor Easily',
-            style: TextStyles.font32BlueBold,
+            style: TextStyles.font24BlueBold.copyWith(height: 1.4),
             textAlign: TextAlign.center,
           ),
         ),

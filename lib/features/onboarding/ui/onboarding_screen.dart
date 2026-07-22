@@ -1,4 +1,3 @@
-import 'package:doctorhub_app/core/routes/app_routers.dart';
 import 'package:doctorhub_app/core/routes/routes.dart';
 import 'package:doctorhub_app/core/themes/styles.dart';
 import 'package:doctorhub_app/core/utils/extensions/navigation.dart';
@@ -20,19 +19,15 @@ class OnBoardingScreen extends StatelessWidget {
             padding: EdgeInsets.only(top: 30.h, bottom: 30.h),
             child: Column(
               children: [
-                DocLogoAndName(),
+                const DocLogoAndName(),
                 SizedBox(height: 35.h),
-                DoctorImageAndText(),
+                const DoctorImageAndText(),
                 Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 30.w),
-                  child: Column(
-                    children: [
-                      Text(
-                        "Manage and schedule all of your medical appointments easily with Docdoc to get a new experience.",
-                        style: TextStyles.fontWhiteSemiBold,
-                        textAlign: TextAlign.center,
-                      ),
-                    ],
+                  padding: EdgeInsets.symmetric(horizontal: 25.w),
+                  child: Text(
+                    'Manage and schedule all of your medical appointments easily with Docdoc to get a new experience.',
+                    style: TextStyles.font14GrayRegular,
+                    textAlign: TextAlign.center,
                   ),
                 ),
                 SizedBox(height: 25.h),
@@ -40,7 +35,10 @@ class OnBoardingScreen extends StatelessWidget {
                   onPressed: () {
                     context.pushNamed(Routes.login);
                   },
-                  child: Text("Get Started"),
+                  child: Text(
+                    'Get Started',
+                    style: TextStyles.font16WhiteSemiBold,
+                  ),
                 ),
               ],
             ),

@@ -3,9 +3,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CustomClickedButton extends StatelessWidget {
-  VoidCallback onPressed;
-  Widget? child;
-  CustomClickedButton({super.key, required this.onPressed, this.child});
+  final VoidCallback onPressed;
+  final Widget? child;
+
+  const CustomClickedButton({
+    super.key,
+    required this.onPressed,
+    this.child,
+  });
 
   @override
   Widget build(BuildContext context) {

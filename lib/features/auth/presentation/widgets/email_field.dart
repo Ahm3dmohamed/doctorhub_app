@@ -8,10 +8,7 @@ import 'package:flutter/material.dart';
 class EmailField extends StatelessWidget {
   final TextEditingController? controller;
 
-  const EmailField({
-    super.key,
-    this.controller,
-  });
+  const EmailField({super.key, this.controller});
 
   @override
   Widget build(BuildContext context) {
@@ -24,14 +21,16 @@ class EmailField extends StatelessWidget {
         if (value == null || value.trim().isEmpty) {
           return 'Please enter a valid email address';
         }
-        if (!RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$').hasMatch(value.trim())) {
+        if (!RegExp(
+          r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$',
+        ).hasMatch(value.trim())) {
           return 'Please enter a valid email address';
         }
         return null;
       },
       decoration: InputDecoration(
-        hintText: 'Email Address',
-        hintStyle: TextStyles.font14LightGrayRegular,
+        labelText: "example@gmail.com",
+        labelStyle: TextStyles.font14GrayRegular,
         filled: true,
         fillColor: AppColors.inputFillColor,
         contentPadding: EdgeInsets.symmetric(
@@ -58,6 +57,7 @@ class EmailField extends StatelessWidget {
             width: 1.5,
           ),
         ),
+
         errorBorder: OutlineInputBorder(
           borderRadius: AppRadius.border16,
           borderSide: const BorderSide(

@@ -45,12 +45,12 @@ class SocialLoginSection extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             SocialLoginButton(svgPath: SvgImages.google, onTap: onGoogleTap),
-            SizedBox(width: AppSpacing.s16),
+            SizedBox(width: AppSpacing.s20),
             SocialLoginButton(
               svgPath: SvgImages.facebook,
               onTap: onFacebookTap,
             ),
-            SizedBox(width: AppSpacing.s16),
+            SizedBox(width: AppSpacing.s20),
             SocialLoginButton(svgPath: SvgImages.apple, onTap: onAppleTap),
           ],
         ),
