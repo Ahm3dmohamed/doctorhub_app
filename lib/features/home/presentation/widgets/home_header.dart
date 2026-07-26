@@ -1,3 +1,4 @@
+import 'package:doctorhub_app/core/routes/routes.dart';
 import 'package:doctorhub_app/core/themes/app_spacing.dart';
 import 'package:doctorhub_app/core/themes/colors.dart';
 import 'package:doctorhub_app/core/themes/styles.dart';
@@ -39,18 +40,21 @@ class HomeHeader extends StatelessWidget {
 class _NotificationBell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: 42.r,
-      height: 42.r,
-      decoration: BoxDecoration(
-        color: AppColors.inputFillColor,
-        shape: BoxShape.circle,
-        border: Border.all(color: AppColors.inputBorderColor),
-      ),
-      child: Icon(
-        CupertinoIcons.bell,
-        size: 18.r,
-        color: AppColors.textPrimary,
+    return GestureDetector(
+      onTap: () => Navigator.of(context).pushNamed(Routes.notification),
+      child: Container(
+        width: 42.r,
+        height: 42.r,
+        decoration: BoxDecoration(
+          color: AppColors.inputFillColor,
+          shape: BoxShape.circle,
+          border: Border.all(color: AppColors.inputBorderColor),
+        ),
+        child: Icon(
+          CupertinoIcons.bell,
+          size: 18.r,
+          color: AppColors.textPrimary,
+        ),
       ),
     );
   }

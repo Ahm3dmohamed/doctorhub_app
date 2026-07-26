@@ -1,3 +1,4 @@
+import 'package:doctorhub_app/core/routes/routes.dart';
 import 'package:doctorhub_app/core/themes/app_spacing.dart';
 import 'package:doctorhub_app/core/themes/colors.dart';
 import 'package:doctorhub_app/features/book_appointment/presentation/pages/book_appointment_page.dart';
@@ -81,14 +82,22 @@ class _HomeBodyContent extends StatelessWidget {
             SizedBox(height: AppSpacing.s24),
 
             // ── Doctor Speciality Section ────────────────────────────────
-            SectionHeader(title: 'Doctor Speciality', onSeeAll: () {}),
+            SectionHeader(
+              title: 'Doctor Speciality',
+              onSeeAll: () => Navigator.of(context)
+                  .pushNamed(Routes.doctorSpeciality),
+            ),
             SizedBox(height: AppSpacing.s16),
             const DoctorSpecialitySection(),
 
             SizedBox(height: AppSpacing.s24),
 
             // ── Recommendation Doctor Section ────────────────────────────
-            SectionHeader(title: 'Recommendation Doctor', onSeeAll: () {}),
+            SectionHeader(
+              title: 'Recommendation Doctor',
+              onSeeAll: () => Navigator.of(context)
+                  .pushNamed(Routes.recommendationDoctor),
+            ),
             SizedBox(height: AppSpacing.s16),
             const RecommendationDoctorSection(),
 

@@ -1,59 +1,25 @@
 import 'package:doctorhub_app/core/themes/app_spacing.dart';
 import 'package:doctorhub_app/core/themes/colors.dart';
 import 'package:doctorhub_app/core/themes/styles.dart';
+import 'package:doctorhub_app/features/home/data/home_mock_data.dart';
+import 'package:doctorhub_app/features/home/data/models/speciality_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-class SpecialityModel {
-  final String title;
-  final IconData icon;
-  final Color iconColor;
-  final Color bgColor;
-
-  const SpecialityModel({
-    required this.title,
-    required this.icon,
-    required this.iconColor,
-    required this.bgColor,
-  });
-}
+export 'package:doctorhub_app/features/home/data/models/speciality_model.dart';
 
 /// Doctor Speciality horizontal list section matching design.
 class DoctorSpecialitySection extends StatelessWidget {
   const DoctorSpecialitySection({super.key});
 
-  static const List<SpecialityModel> specialities = [
-    SpecialityModel(
-      title: 'General',
-      icon: Icons.medical_services_outlined,
-      iconColor: Color(0xFF247CFF),
-      bgColor: Color(0xFFF4F8FF),
-    ),
-    SpecialityModel(
-      title: 'Neurologic',
-      icon: Icons.psychology_outlined,
-      iconColor: Color(0xFFFF4D4F),
-      bgColor: Color(0xFFFFF2F2),
-    ),
-    SpecialityModel(
-      title: 'Pediatric',
-      icon: Icons.child_care_outlined,
-      iconColor: Color(0xFFFF7A00),
-      bgColor: Color(0xFFFFF5EC),
-    ),
-    SpecialityModel(
-      title: 'Radiology',
-      icon: Icons.biotech_outlined,
-      iconColor: Color(0xFF722ED1),
-      bgColor: Color(0xFFF9F0FF),
-    ),
-  ];
-
   @override
   Widget build(BuildContext context) {
+    final specialities = HomeMockData.specialities.take(4).toList();
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: specialities.map((item) => _SpecialityItem(item: item)).toList(),
+      children: specialities
+          .map((item) => _SpecialityItem(item: item))
+          .toList(),
     );
   }
 }
