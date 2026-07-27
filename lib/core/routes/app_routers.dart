@@ -17,7 +17,12 @@ import 'package:doctorhub_app/features/home/presentation/pages/recommendation_do
 import 'package:doctorhub_app/features/home/presentation/pages/doctor_speciality_page.dart';
 import 'package:doctorhub_app/features/notification/presentation/pages/notification_page.dart';
 import 'package:doctorhub_app/features/doctor_details/presentation/pages/doctor_details_page.dart';
+import 'package:doctorhub_app/features/book_appointment/presentation/pages/booking_details_page.dart';
+import 'package:doctorhub_app/features/book_appointment/data/models/booking_appointment_model.dart';
 import 'package:doctorhub_app/features/home/data/models/doctor_model.dart';
+import 'package:doctorhub_app/features/my_appointment/presentation/pages/my_appointment_page.dart';
+import 'package:doctorhub_app/features/my_appointment/presentation/pages/reschedule_page.dart';
+import 'package:doctorhub_app/features/my_appointment/data/models/my_appointment_model.dart';
 
 class AppRouters {
   // late final Object? arguments;
@@ -51,7 +56,10 @@ class AppRouters {
       case Routes.inbox:
         return MaterialPageRoute(builder: (_) => const InboxPage());
       case Routes.bookAppointment:
-        return MaterialPageRoute(builder: (_) => const BookAppointmentPage());
+        final doctor = settings.arguments as DoctorModel?;
+        return MaterialPageRoute(
+          builder: (_) => BookAppointmentPage(doctor: doctor),
+        );
       case Routes.search:
         return MaterialPageRoute(builder: (_) => const SearchPage());
 
@@ -69,6 +77,23 @@ class AppRouters {
         final doctor = settings.arguments as DoctorModel?;
         return MaterialPageRoute(
           builder: (_) => DoctorDetailsPage(doctor: doctor),
+        );
+
+      case Routes.bookingDetails:
+        final booking = settings.arguments as BookingAppointmentModel?;
+        return MaterialPageRoute(
+          builder: (_) => BookingDetailsPage(booking: booking),
+        );
+
+      case Routes.myAppointments:
+        return MaterialPageRoute(
+          builder: (_) => const MyAppointmentPage(),
+        );
+
+      case Routes.rescheduleAppointment:
+        final appointment = settings.arguments as MyAppointmentModel?;
+        return MaterialPageRoute(
+          builder: (_) => ReschedulePage(appointment: appointment),
         );
 
       default:

@@ -1,7 +1,7 @@
 import 'package:doctorhub_app/core/routes/routes.dart';
 import 'package:doctorhub_app/core/themes/app_spacing.dart';
 import 'package:doctorhub_app/core/themes/colors.dart';
-import 'package:doctorhub_app/features/book_appointment/presentation/pages/book_appointment_page.dart';
+import 'package:doctorhub_app/features/my_appointment/presentation/pages/my_appointment_page.dart';
 import 'package:doctorhub_app/features/home/presentation/cubit/home_cubit.dart';
 import 'package:doctorhub_app/features/home/presentation/widgets/doctor_speciality_section.dart';
 import 'package:doctorhub_app/features/home/presentation/widgets/home_bottom_nav_bar.dart';
@@ -35,7 +35,7 @@ class _HomePageState extends State<HomePage> {
     const _HomeBodyContent(),
     const InboxPage(),
     const SearchPage(),
-    const BookAppointmentPage(),
+    const MyAppointmentPage(),
     const ProfilePage(),
   ];
 
