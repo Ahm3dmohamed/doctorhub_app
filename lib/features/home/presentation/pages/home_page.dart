@@ -15,12 +15,6 @@ import 'package:doctorhub_app/features/search/presentation/pages/search.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-/// Main Homepage screen hosting bottom navigation shell across 5 feature tabs:
-/// - Tab 0: Home Body
-/// - Tab 1: InboxPage
-/// - Tab 2: SearchPage
-/// - Tab 3: BookAppointmentPage
-/// - Tab 4: ProfilePage
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
 
@@ -71,32 +65,28 @@ class _HomeBodyContent extends StatelessWidget {
           children: [
             SizedBox(height: AppSpacing.s8),
 
-            // ── Top Header ───────────────────────────────────────────────
             const HomeHeader(userName: 'Ahmed'),
 
             SizedBox(height: AppSpacing.s24),
 
-            // ── Promo Banner ─────────────────────────────────────────────
             PromoBannerCard(onFindNearby: () {}),
 
             SizedBox(height: AppSpacing.s24),
 
-            // ── Doctor Speciality Section ────────────────────────────────
             SectionHeader(
               title: 'Doctor Speciality',
-              onSeeAll: () => Navigator.of(context)
-                  .pushNamed(Routes.doctorSpeciality),
+              onSeeAll: () =>
+                  Navigator.of(context).pushNamed(Routes.doctorSpeciality),
             ),
             SizedBox(height: AppSpacing.s16),
             const DoctorSpecialitySection(),
 
             SizedBox(height: AppSpacing.s24),
 
-            // ── Recommendation Doctor Section ────────────────────────────
             SectionHeader(
               title: 'Recommendation Doctor',
-              onSeeAll: () => Navigator.of(context)
-                  .pushNamed(Routes.recommendationDoctor),
+              onSeeAll: () =>
+                  Navigator.of(context).pushNamed(Routes.recommendationDoctor),
             ),
             SizedBox(height: AppSpacing.s16),
             const RecommendationDoctorSection(),

@@ -26,7 +26,9 @@ class SearchPage extends StatefulWidget {
 
 class _SearchPageState extends State<SearchPage> {
   late final TextEditingController _searchController;
-  final List<String> _recentSearches = List.from(SearchMockData.defaultRecentSearches);
+  final List<String> _recentSearches = List.from(
+    SearchMockData.defaultRecentSearches,
+  );
   final List<DoctorModel> _allDoctors = HomeMockData.doctors;
 
   late List<DoctorModel> _filteredDoctors;
@@ -83,12 +85,16 @@ class _SearchPageState extends State<SearchPage> {
 
   void _applyFilters() {
     _filteredDoctors = _allDoctors.where((doctor) {
-      final matchesQuery = _searchQuery.isEmpty ||
+      final matchesQuery =
+          _searchQuery.isEmpty ||
           doctor.name.toLowerCase().contains(_searchQuery.toLowerCase()) ||
-          doctor.speciality.toLowerCase().contains(_searchQuery.toLowerCase()) ||
+          doctor.speciality.toLowerCase().contains(
+            _searchQuery.toLowerCase(),
+          ) ||
           doctor.hospital.toLowerCase().contains(_searchQuery.toLowerCase());
 
-      final matchesSpeciality = _selectedSpeciality == 'All' ||
+      final matchesSpeciality =
+          _selectedSpeciality == 'All' ||
           doctor.speciality.toLowerCase() == _selectedSpeciality.toLowerCase();
 
       final matchesRating =
@@ -113,7 +119,10 @@ class _SearchPageState extends State<SearchPage> {
     );
   }
 
-  bool get _isSearching => _searchQuery.isNotEmpty || _selectedSpeciality != 'All' || _selectedRating != 0;
+  bool get _isSearching =>
+      _searchQuery.isNotEmpty ||
+      _selectedSpeciality != 'All' ||
+      _selectedRating != 0;
 
   @override
   Widget build(BuildContext context) {
@@ -217,10 +226,7 @@ class _RecentSearchesContent extends StatelessWidget {
   Widget build(BuildContext context) {
     if (recentSearches.isEmpty) {
       return Center(
-        child: Text(
-          'No recent searches',
-          style: TextStyles.font14GrayRegular,
-        ),
+        child: Text('No recent searches', style: TextStyles.font14GrayRegular),
       );
     }
 
@@ -323,7 +329,8 @@ class _SearchResultsContent extends StatelessWidget {
           padding: EdgeInsets.symmetric(horizontal: 24.w),
           child: Row(
             children: SearchMockData.specialityCategories.map((s) {
-              final isSelected = selectedSpeciality.toLowerCase() == s.toLowerCase();
+              final isSelected =
+                  selectedSpeciality.toLowerCase() == s.toLowerCase();
               return Padding(
                 padding: EdgeInsets.only(right: 8.w),
                 child: AppSelectableChip(
@@ -361,7 +368,10 @@ class _SearchResultsContent extends StatelessWidget {
                   ),
                 )
               : ListView.separated(
-                  padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 8.h),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 24.w,
+                    vertical: 8.h,
+                  ),
                   physics: const BouncingScrollPhysics(),
                   itemCount: doctors.length,
                   separatorBuilder: (_, __) => SizedBox(height: AppSpacing.s16),
