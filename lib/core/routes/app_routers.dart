@@ -24,6 +24,14 @@ import 'package:doctorhub_app/features/my_appointment/presentation/pages/my_appo
 import 'package:doctorhub_app/features/my_appointment/presentation/pages/reschedule_page.dart';
 import 'package:doctorhub_app/features/my_appointment/data/models/my_appointment_model.dart';
 
+import 'package:doctorhub_app/features/profile/presenation/pages/faq_page.dart';
+import 'package:doctorhub_app/features/profile/presenation/pages/medical_record_page.dart';
+import 'package:doctorhub_app/features/profile/presenation/pages/notification_settings_page.dart';
+import 'package:doctorhub_app/features/profile/presenation/pages/payment_page.dart';
+import 'package:doctorhub_app/features/profile/presenation/pages/personal_information_page.dart';
+import 'package:doctorhub_app/features/profile/presenation/pages/security_settings_page.dart';
+import 'package:doctorhub_app/features/profile/presenation/pages/settings_page.dart';
+
 class AppRouters {
   // late final Object? arguments;
   Route generateRoute(RouteSettings settings) {
@@ -95,6 +103,30 @@ class AppRouters {
         return MaterialPageRoute(
           builder: (_) => ReschedulePage(appointment: appointment),
         );
+
+      case Routes.settings:
+        return MaterialPageRoute(builder: (_) => const SettingsPage());
+
+      case Routes.personalInformation:
+        return MaterialPageRoute(
+            builder: (_) => const PersonalInformationPage());
+
+      case Routes.medicalRecord:
+        return MaterialPageRoute(builder: (_) => const MedicalRecordPage());
+
+      case Routes.payment:
+        return MaterialPageRoute(builder: (_) => const PaymentPage());
+
+      case Routes.notificationSettings:
+        return MaterialPageRoute(
+            builder: (_) => const NotificationSettingsPage());
+
+      case Routes.faq:
+        return MaterialPageRoute(builder: (_) => const FaqPage());
+
+      case Routes.securitySettings:
+        return MaterialPageRoute(
+            builder: (_) => const SecuritySettingsPage());
 
       default:
         return MaterialPageRoute(

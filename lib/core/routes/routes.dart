@@ -21,4 +21,11 @@ class Routes {
   static const String bookingDetails = '/bookingDetails';
   static const String myAppointments = '/myAppointments';
   static const String rescheduleAppointment = '/rescheduleAppointment';
+  static const String settings = '/settings';
+  static const String personalInformation = '/personalInformation';
+  static const String medicalRecord = '/medicalRecord';
+  static const String payment = '/payment';
+  static const String notificationSettings = '/notificationSettings';
+  static const String faq = '/faq';
+  static const String securitySettings = '/securitySettings';
 }

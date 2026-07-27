@@ -16,7 +16,7 @@ class DocApp extends StatelessWidget {
       splitScreenMode: true,
       builder: (context, child) {
         return MaterialApp(
-          title: "DoctorHub",
+          title: "Doctor Reservation App",
           theme: ThemeData(
             primaryColor: AppColors.primaryColor,
             scaffoldBackgroundColor: AppColors.scaffoldBackgroundColor,
