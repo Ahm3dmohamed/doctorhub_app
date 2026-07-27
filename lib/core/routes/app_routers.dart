@@ -16,6 +16,8 @@ import 'package:doctorhub_app/features/search/presentation/pages/search.dart';
 import 'package:doctorhub_app/features/home/presentation/pages/recommendation_doctor_page.dart';
 import 'package:doctorhub_app/features/home/presentation/pages/doctor_speciality_page.dart';
 import 'package:doctorhub_app/features/notification/presentation/pages/notification_page.dart';
+import 'package:doctorhub_app/features/doctor_details/presentation/pages/doctor_details_page.dart';
+import 'package:doctorhub_app/features/home/data/models/doctor_model.dart';
 
 class AppRouters {
   // late final Object? arguments;
@@ -62,6 +64,12 @@ class AppRouters {
 
       case Routes.doctorSpeciality:
         return MaterialPageRoute(builder: (_) => const DoctorSpecialityPage());
+
+      case Routes.doctorDetails:
+        final doctor = settings.arguments as DoctorModel?;
+        return MaterialPageRoute(
+          builder: (_) => DoctorDetailsPage(doctor: doctor),
+        );
 
       default:
         return MaterialPageRoute(

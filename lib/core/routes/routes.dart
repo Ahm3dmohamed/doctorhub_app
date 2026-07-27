@@ -17,4 +17,5 @@ class Routes {
   static const String notification = '/notification';
   static const String recommendationDoctor = '/recommendationDoctor';
   static const String doctorSpeciality = '/doctorSpeciality';
+  static const String doctorDetails = '/doctorDetails';
 }
