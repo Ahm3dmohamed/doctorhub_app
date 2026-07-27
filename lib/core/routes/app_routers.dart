@@ -5,8 +5,17 @@ import 'package:doctorhub_app/features/auth/presentation/pages/forgot_password_p
 import 'package:doctorhub_app/features/auth/presentation/pages/login_page.dart';
 import 'package:doctorhub_app/features/auth/presentation/pages/otp_verification_page.dart';
 import 'package:doctorhub_app/features/auth/presentation/pages/register_page.dart';
+import 'package:doctorhub_app/features/book_appointment/presentation/pages/book_appointment_page.dart';
+import 'package:doctorhub_app/features/home/presentation/pages/home_page.dart';
+import 'package:doctorhub_app/features/inbox/presentation/pages/inbox_page.dart';
 import 'package:doctorhub_app/features/onboarding/ui/onboarding_screen.dart';
+import 'package:doctorhub_app/features/profile/presenation/pages/profile_page.dart';
 import 'package:flutter/material.dart';
+
+import 'package:doctorhub_app/features/search/presentation/pages/search.dart';
+import 'package:doctorhub_app/features/home/presentation/pages/recommendation_doctor_page.dart';
+import 'package:doctorhub_app/features/home/presentation/pages/doctor_speciality_page.dart';
+import 'package:doctorhub_app/features/notification/presentation/pages/notification_page.dart';
 
 class AppRouters {
   // late final Object? arguments;
@@ -32,6 +41,27 @@ class AppRouters {
 
       case Routes.faceId:
         return MaterialPageRoute(builder: (_) => const FaceIdPage());
+
+      case Routes.home:
+        return MaterialPageRoute(builder: (_) => const HomePage());
+      case Routes.profile:
+        return MaterialPageRoute(builder: (_) => const ProfilePage());
+      case Routes.inbox:
+        return MaterialPageRoute(builder: (_) => const InboxPage());
+      case Routes.bookAppointment:
+        return MaterialPageRoute(builder: (_) => const BookAppointmentPage());
+      case Routes.search:
+        return MaterialPageRoute(builder: (_) => const SearchPage());
+
+      case Routes.notification:
+        return MaterialPageRoute(builder: (_) => const NotificationPage());
+
+      case Routes.recommendationDoctor:
+        return MaterialPageRoute(
+            builder: (_) => const RecommendationDoctorPage());
+
+      case Routes.doctorSpeciality:
+        return MaterialPageRoute(builder: (_) => const DoctorSpecialityPage());
 
       default:
         return MaterialPageRoute(

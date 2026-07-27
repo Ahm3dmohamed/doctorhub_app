@@ -1,3 +1,4 @@
+import 'package:doctorhub_app/core/routes/routes.dart';
 import 'package:doctorhub_app/core/themes/app_spacing.dart';
 import 'package:doctorhub_app/core/themes/colors.dart';
 import 'package:doctorhub_app/features/auth/presentation/cubit/login_cubit.dart';
@@ -12,6 +13,8 @@ import 'package:doctorhub_app/features/auth/presentation/widgets/social_login_se
 import 'package:doctorhub_app/features/auth/presentation/widgets/terms_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../../../../core/utils/extensions/navigation.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -92,7 +95,7 @@ class _LoginPageState extends State<LoginPage> {
                           label: 'Log In',
                           onPressed: () {
                             if (_formKey.currentState?.validate() ?? false) {
-                              // UI Form Validated - Ready for authentication integration
+                              context.pushReplacementNamed(Routes.home);
                             }
                           },
                         ),

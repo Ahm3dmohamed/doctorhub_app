@@ -10,5 +10,11 @@ class Routes {
   static const String verifyCode = '/verifyCode';
   static const String resetPassword = '/resetPassword';
   static const String home = '/home';
+  static const String profile = '/profile';
+  static const String inbox = '/inbox';
+  static const String bookAppointment = '/bookAppointment';
+  static const String search = '/search';
+  static const String notification = '/notification';
+  static const String recommendationDoctor = '/recommendationDoctor';
+  static const String doctorSpeciality = '/doctorSpeciality';
 }
-
