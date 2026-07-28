@@ -32,6 +32,12 @@ import 'package:doctorhub_app/features/profile/presenation/pages/personal_inform
 import 'package:doctorhub_app/features/profile/presenation/pages/security_settings_page.dart';
 import 'package:doctorhub_app/features/profile/presenation/pages/settings_page.dart';
 
+import 'package:doctorhub_app/features/inbox/presentation/pages/create_message_page.dart';
+import 'package:doctorhub_app/features/inbox/presentation/pages/chat_page.dart';
+import 'package:doctorhub_app/features/inbox/presentation/pages/media_gallery_page.dart';
+import 'package:doctorhub_app/features/inbox/presentation/pages/camera_page.dart';
+import 'package:doctorhub_app/features/inbox/presentation/pages/video_call_page.dart';
+
 class AppRouters {
   // late final Object? arguments;
   Route generateRoute(RouteSettings settings) {
@@ -63,6 +69,22 @@ class AppRouters {
         return MaterialPageRoute(builder: (_) => const ProfilePage());
       case Routes.inbox:
         return MaterialPageRoute(builder: (_) => const InboxPage());
+      case Routes.createMessage:
+        return MaterialPageRoute(builder: (_) => const CreateMessagePage());
+      case Routes.chat:
+        return MaterialPageRoute(
+          builder: (_) => const ChatPage(),
+          settings: settings,
+        );
+      case Routes.mediaGallery:
+        return MaterialPageRoute(builder: (_) => const MediaGalleryPage());
+      case Routes.camera:
+        return MaterialPageRoute(builder: (_) => const CameraPage());
+      case Routes.videoCall:
+        return MaterialPageRoute(
+          builder: (_) => const VideoCallPage(),
+          settings: settings,
+        );
       case Routes.bookAppointment:
         final doctor = settings.arguments as DoctorModel?;
         return MaterialPageRoute(

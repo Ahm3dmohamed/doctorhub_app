@@ -65,8 +65,14 @@ class _AppointmentStatusBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     final (label, color) = switch (status) {
       AppointmentStatus.upcoming => ('Upcoming', AppColors.primaryColor),
-      AppointmentStatus.completed => ('Appointment done', const Color(0xFF22C55E)),
-      AppointmentStatus.cancelled => ('Appointment cancelled', const Color(0xFFFF4D4F)),
+      AppointmentStatus.completed => (
+        'Appointment done',
+        const Color(0xFF22C55E),
+      ),
+      AppointmentStatus.cancelled => (
+        'Appointment cancelled',
+        const Color(0xFFFF4D4F),
+      ),
     };
 
     return Text(
@@ -89,7 +95,6 @@ class _DoctorInfoRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        // Doctor Avatar
         ClipRRect(
           borderRadius: AppRadius.border12,
           child: Image.asset(
@@ -101,7 +106,6 @@ class _DoctorInfoRow extends StatelessWidget {
         ),
         SizedBox(width: AppSpacing.s12),
 
-        // Doctor Name + Specialty + Date
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -141,7 +145,6 @@ class _DoctorInfoRow extends StatelessWidget {
           ),
         ),
 
-        // Three-dot menu (non-upcoming)
         if (appointment.status != AppointmentStatus.upcoming)
           Icon(
             CupertinoIcons.ellipsis_vertical,
@@ -149,7 +152,6 @@ class _DoctorInfoRow extends StatelessWidget {
             color: AppColors.subtleText,
           ),
 
-        // Chat icon (upcoming only)
         if (appointment.status == AppointmentStatus.upcoming)
           Icon(
             CupertinoIcons.chat_bubble_text,
@@ -170,13 +172,15 @@ class _AppointmentActionRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return switch (appointment.status) {
       AppointmentStatus.upcoming => _UpcomingActions(appointment: appointment),
-      AppointmentStatus.completed => _CompletedActions(appointment: appointment),
-      AppointmentStatus.cancelled => _CancelledActions(appointment: appointment),
+      AppointmentStatus.completed => _CompletedActions(
+        appointment: appointment,
+      ),
+      AppointmentStatus.cancelled => _CancelledActions(
+        appointment: appointment,
+      ),
     };
   }
 }
-
-// ── Upcoming Actions: Cancel + Reschedule ─────────────────────────────────────
 
 class _UpcomingActions extends StatelessWidget {
   const _UpcomingActions({required this.appointment});
@@ -198,10 +202,9 @@ class _UpcomingActions extends StatelessWidget {
         Expanded(
           child: _FilledActionButton(
             label: 'Reschedule',
-            onPressed: () => Navigator.of(context).pushNamed(
-              Routes.rescheduleAppointment,
-              arguments: appointment,
-            ),
+            onPressed: () => Navigator.of(
+              context,
+            ).pushNamed(Routes.rescheduleAppointment, arguments: appointment),
           ),
         ),
       ],
@@ -234,7 +237,9 @@ class _UpcomingActions extends StatelessWidget {
           ),
           TextButton(
             onPressed: () {
-              context.read<MyAppointmentCubit>().cancelAppointment(appointment.id);
+              context.read<MyAppointmentCubit>().cancelAppointment(
+                appointment.id,
+              );
               Navigator.of(ctx).pop();
             },
             child: Text(
@@ -247,8 +252,6 @@ class _UpcomingActions extends StatelessWidget {
     );
   }
 }
-
-// ── Completed Actions: rating stars ──────────────────────────────────────────
 
 class _CompletedActions extends StatelessWidget {
   const _CompletedActions({required this.appointment});
@@ -275,7 +278,7 @@ class _CompletedActions extends StatelessWidget {
   }
 }
 
-// ── Cancelled Actions: placeholder row ───────────────────────────────────────
+// ── Cancelled Actions: placeholder row
 
 class _CancelledActions extends StatelessWidget {
   const _CancelledActions({required this.appointment});
@@ -295,7 +298,7 @@ class _CancelledActions extends StatelessWidget {
   }
 }
 
-// ── Shared Button Primitives ──────────────────────────────────────────────────
+//  Shared Button Primitives
 
 class _OutlinedActionButton extends StatelessWidget {
   const _OutlinedActionButton({
@@ -336,10 +339,7 @@ class _OutlinedActionButton extends StatelessWidget {
 }
 
 class _FilledActionButton extends StatelessWidget {
-  const _FilledActionButton({
-    required this.label,
-    required this.onPressed,
-  });
+  const _FilledActionButton({required this.label, required this.onPressed});
 
   final String label;
   final VoidCallback onPressed;

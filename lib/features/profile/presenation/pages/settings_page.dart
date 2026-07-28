@@ -38,49 +38,56 @@ class SettingsPage extends StatelessWidget {
             SettingsItemTile(
               icon: CupertinoIcons.bell,
               title: 'Notification',
-              onTap: () => Navigator.pushNamed(
-                context,
-                Routes.notificationSettings,
-              ),
+              onTap: () =>
+                  Navigator.pushNamed(context, Routes.notificationSettings),
             ),
             const _ItemDivider(),
-
             SettingsItemTile(
               icon: CupertinoIcons.chat_bubble_text,
               title: 'FAQ',
-              onTap: () => Navigator.pushNamed(
-                context,
-                Routes.faq,
-              ),
+              onTap: () => Navigator.pushNamed(context, Routes.faq),
             ),
             const _ItemDivider(),
-
             SettingsItemTile(
               icon: CupertinoIcons.lock,
               title: 'Security',
-              onTap: () => Navigator.pushNamed(
-                context,
-                Routes.securitySettings,
-              ),
+              onTap: () =>
+                  Navigator.pushNamed(context, Routes.securitySettings),
             ),
             const _ItemDivider(),
-
             SettingsItemTile(
               icon: CupertinoIcons.textformat_size,
               title: 'Language',
               onTap: () {},
             ),
             const _ItemDivider(),
-
             SettingsItemTile(
               icon: Icons.logout_rounded,
               title: 'Logout',
               isDestructive: true,
               onTap: () {
-                Navigator.pushNamedAndRemoveUntil(
-                  context,
-                  Routes.login,
-                  (route) => false,
+                showCupertinoDialog(
+                  context: context,
+                  builder: (context) => CupertinoAlertDialog(
+                    title: Text('Logout'),
+                    content: Text('Are you sure you want to logout?'),
+                    actions: [
+                      CupertinoDialogAction(
+                        child: Text('Cancel'),
+                        onPressed: () => Navigator.pop(context),
+                      ),
+                      CupertinoDialogAction(
+                        child: Text('Logout'),
+                        onPressed: () {
+                          Navigator.pushNamedAndRemoveUntil(
+                            context,
+                            Routes.login,
+                            (route) => false,
+                          );
+                        },
+                      ),
+                    ],
+                  ),
                 );
               },
             ),

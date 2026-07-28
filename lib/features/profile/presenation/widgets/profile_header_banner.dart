@@ -23,7 +23,7 @@ class ProfileHeaderBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 220.h,
+      height: MediaQuery.of(context).size.height * 0.25,
       width: double.infinity,
       color: AppColors.primaryColor,
       child: SafeArea(
@@ -35,7 +35,8 @@ class ProfileHeaderBanner extends StatelessWidget {
             children: [
               // Back Button
               GestureDetector(
-                onTap: onBackTap ??
+                onTap:
+                    onBackTap ??
                     () {
                       if (Navigator.of(context).canPop()) {
                         Navigator.of(context).pop();
@@ -60,7 +61,8 @@ class ProfileHeaderBanner extends StatelessWidget {
 
               // Settings Gear Button
               GestureDetector(
-                onTap: onSettingsTap ??
+                onTap:
+                    onSettingsTap ??
                     () {
                       Navigator.pushNamed(context, Routes.settings);
                     },
