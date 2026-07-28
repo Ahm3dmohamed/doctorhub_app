@@ -21,10 +21,7 @@ class InboxPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (_) => InboxCubit(),
-      child: const _InboxView(),
-    );
+    return BlocProvider(create: (_) => InboxCubit(), child: const _InboxView());
   }
 }
 
@@ -51,7 +48,6 @@ class _InboxViewState extends State<_InboxView> {
       appBar: _InboxAppBar(),
       body: Column(
         children: [
-          // ── Search bar ───────────────────────────────────────────────────
           Padding(
             padding: EdgeInsets.symmetric(
               horizontal: AppSpacing.s16,
@@ -64,7 +60,6 @@ class _InboxViewState extends State<_InboxView> {
             ),
           ),
 
-          // ── Conversation list ────────────────────────────────────────────
           Expanded(
             child: BlocBuilder<InboxCubit, InboxState>(
               builder: (context, state) {
@@ -100,8 +95,6 @@ class _InboxViewState extends State<_InboxView> {
   }
 }
 
-// ── Private sub-widgets ───────────────────────────────────────────────────────
-
 class _InboxAppBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Size get preferredSize => Size.fromHeight(56.h);
@@ -112,6 +105,7 @@ class _InboxAppBar extends StatelessWidget implements PreferredSizeWidget {
       backgroundColor: AppColors.scaffoldBackgroundColor,
       elevation: 0,
       centerTitle: false,
+      leading: SizedBox(),
       titleSpacing: AppSpacing.s16,
       title: Text(
         'Messages',

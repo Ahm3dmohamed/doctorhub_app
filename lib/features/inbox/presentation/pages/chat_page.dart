@@ -167,8 +167,11 @@ class _ChatAppBar extends StatelessWidget implements PreferredSizeWidget {
       elevation: 0.5,
       shadowColor: AppColors.inputBorderColor,
       leading: IconButton(
-        icon: Icon(Icons.arrow_back_ios_new_rounded,
-            size: 18.r, color: AppColors.textPrimary),
+        icon: Icon(
+          Icons.arrow_back_ios_new_rounded,
+          size: 18.r,
+          color: AppColors.textPrimary,
+        ),
         onPressed: () => Navigator.of(context).pop(),
       ),
       title: Row(
@@ -185,8 +188,9 @@ class _ChatAppBar extends StatelessWidget implements PreferredSizeWidget {
               children: [
                 Text(
                   conversation.doctorName,
-                  style: TextStyles.font14DarkBlueMedium
-                      .copyWith(fontSize: 14.sp),
+                  style: TextStyles.font14DarkBlueMedium.copyWith(
+                    fontSize: 14.sp,
+                  ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -205,16 +209,21 @@ class _ChatAppBar extends StatelessWidget implements PreferredSizeWidget {
       actions: [
         // Video call button
         IconButton(
-          icon: Icon(Icons.videocam_outlined,
-              size: 24.r, color: AppColors.primaryColor),
-          onPressed: () => Navigator.of(context).pushNamed(
-            Routes.videoCall,
-            arguments: conversation,
+          icon: Icon(
+            Icons.videocam_outlined,
+            size: 24.r,
+            color: AppColors.primaryColor,
           ),
+          onPressed: () => Navigator.of(
+            context,
+          ).pushNamed(Routes.videoCall, arguments: conversation),
         ),
         IconButton(
-          icon: Icon(Icons.more_vert_rounded,
-              size: 22.r, color: AppColors.subtleText),
+          icon: Icon(
+            Icons.more_vert_rounded,
+            size: 22.r,
+            color: AppColors.subtleText,
+          ),
           onPressed: () {},
         ),
       ],
@@ -231,13 +240,18 @@ class _EmptyChatHint extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.waving_hand_outlined,
-              size: 48.r, color: AppColors.primaryColor.withValues(alpha: 0.4)),
+          Icon(
+            Icons.waving_hand_outlined,
+            size: 48.r,
+            color: AppColors.primaryColor.withValues(alpha: 0.4),
+          ),
           SizedBox(height: AppSpacing.s12),
           Text(
             'Say hello 👋',
             style: GoogleFonts.inter(
-                fontSize: 14.sp, color: AppColors.subtleText),
+              fontSize: 14.sp,
+              color: AppColors.subtleText,
+            ),
           ),
         ],
       ),
@@ -256,9 +270,7 @@ class _InlineGalleryPanel extends StatelessWidget {
       height: 280.h,
       decoration: BoxDecoration(
         color: Colors.white,
-        border: Border(
-          top: BorderSide(color: AppColors.inputBorderColor),
-        ),
+        border: Border(top: BorderSide(color: AppColors.inputBorderColor)),
       ),
       child: Column(
         children: [
@@ -272,14 +284,15 @@ class _InlineGalleryPanel extends StatelessWidget {
               children: [
                 Text(
                   'Gallery',
-                  style: TextStyles.font14DarkBlueMedium
-                      .copyWith(fontSize: 13.sp),
+                  style: TextStyles.font14DarkBlueMedium.copyWith(
+                    fontSize: 13.sp,
+                  ),
                 ),
                 const Spacer(),
                 // "Full Gallery" link
                 GestureDetector(
-                  onTap: () => Navigator.of(context)
-                      .pushNamed(Routes.mediaGallery),
+                  onTap: () =>
+                      Navigator.of(context).pushNamed(Routes.mediaGallery),
                   child: Text(
                     'See all',
                     style: GoogleFonts.inter(
@@ -322,7 +335,8 @@ class _InlineGalleryPanel extends StatelessWidget {
                     backgroundColor: AppColors.primaryColor,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(22.r)),
+                      borderRadius: BorderRadius.circular(22.r),
+                    ),
                   ),
                   child: Text(
                     'Send ${state.selectedImageIndices.length} image(s)',
