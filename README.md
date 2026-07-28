@@ -174,7 +174,7 @@ The project demonstrates professional Flutter development practices including:
 
 | Doctor Specialities | Recommendation Doctors |
 | :---: | :---: |
-| ![Doctor Specialities](assets/images/doctor_speciality.png) | ![Recommendation Doctors](assets/images/recommendation_doctors.png) |
+| ![Doctor Specialities](assets/images/doctor_specialit.png) | ![Recommendation Doctors](assets/images/recommendation_doctors.png) |
 
 | Doctor Details |
 | :---: |
@@ -186,7 +186,7 @@ The project demonstrates professional Flutter development practices including:
 
 | Chat List | Chat Conversation |
 | :---: | :---: |
-| ![Chat List](assets/images/chat.png) | ![Chat Conversation](assets/images/chat_details.png) |
+| ![Chat List](assets/images/chat.png) | ![Chat Conversation](assets/images/chat_.png) |
 
 ---
 
