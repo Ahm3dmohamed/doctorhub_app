@@ -158,7 +158,7 @@ The project demonstrates professional Flutter development practices including:
 
 | Login | Register |
 |-------|----------|
-| <img src="assets/images/login.png" width="250"/> | <img src="assets/images/register.png" width="250"/> |
+| <img src="https://raw.githubusercontent.com/Ahm3dmohamed/doctorhub_app/development/assets/images/login.png" width="250"/> | <img src="https://raw.githubusercontent.com/Ahm3dmohamed/doctorhub_app/development/assets/images/register.png" width="250"/> |
 
 ---
 
@@ -166,7 +166,7 @@ The project demonstrates professional Flutter development practices including:
 
 | Home | Search |
 |------|--------|
-| <img src="assets/images/home.png" width="250"/> | <img src="assets/images/search.png" width="250"/> |
+| <img src="https://raw.githubusercontent.com/Ahm3dmohamed/doctorhub_app/development/assets/images/home.png" width="250"/> | <img src="https://raw.githubusercontent.com/Ahm3dmohamed/doctorhub_app/development/assets/images/search.png" width="250"/> |
 
 ---
 
@@ -174,11 +174,11 @@ The project demonstrates professional Flutter development practices including:
 
 | Doctor Specialities | Recommendation Doctors |
 |--------------------|-------------------------|
-| <img src="assets/images/doctor_speciality.png" width="250"/> | <img src="assets/images/recommendation_doctors.png" width="250"/> |
+| <img src="https://raw.githubusercontent.com/Ahm3dmohamed/doctorhub_app/development/assets/images/doctor_speciality.png" width="250"/> | <img src="https://raw.githubusercontent.com/Ahm3dmohamed/doctorhub_app/development/assets/images/recommendation_doctors.png" width="250"/> |
 
 | Doctor Details |
 |----------------|
-| <img src="assets/images/doctor_details.png" width="250"/> |
+| <img src="https://raw.githubusercontent.com/Ahm3dmohamed/doctorhub_app/development/assets/images/doctor_details.png" width="250"/> |
 
 ---
 
@@ -186,7 +186,7 @@ The project demonstrates professional Flutter development practices including:
 
 | Chat List | Chat Conversation |
 |----------|-------------------|
-| <img src="assets/images/chat.png" width="250"/> | <img src="assets/images/chat_details.png" width="250"/> |
+| <img src="https://raw.githubusercontent.com/Ahm3dmohamed/doctorhub_app/development/assets/images/chat.png" width="250"/> | <img src="https://raw.githubusercontent.com/Ahm3dmohamed/doctorhub_app/development/assets/images/chat_details.png" width="250"/> |
 
 ---
 
@@ -194,7 +194,7 @@ The project demonstrates professional Flutter development practices including:
 
 | My Appointments |
 |-----------------|
-| <img src="assets/images/appointment.png" width="250"/> |
+| <img src="https://raw.githubusercontent.com/Ahm3dmohamed/doctorhub_app/development/assets/images/appointments.png" width="250"/> |
 
 ---
 
@@ -202,7 +202,7 @@ The project demonstrates professional Flutter development practices including:
 
 | Profile |
 |----------|
-| <img src="assets/images/profile.png" width="250"/> | 
+| <img src="https://raw.githubusercontent.com/Ahm3dmohamed/doctorhub_app/development/assets/images/profile.png" width="250"/> | 
 
 ---
 
@@ -210,7 +210,7 @@ The project demonstrates professional Flutter development practices including:
 
 | Notifications |
 |---------------|
-| <img src="assets/images/notifications.png" width="250"/> |
+| <img src="https://raw.githubusercontent.com/Ahm3dmohamed/doctorhub_app/development/assets/images/notifications.png" width="250"/> |
 
 ---
 
@@ -218,7 +218,7 @@ The project demonstrates professional Flutter development practices including:
 
 | Settings |
 |----------|
-| <img src="assets/images/settings.png" width="250"/> |
+| <img src="https://raw.githubusercontent.com/Ahm3dmohamed/doctorhub_app/development/assets/images/settings.png" width="250"/> |
 
 ---
 
@@ -361,9 +361,9 @@ flutter run
 # 📁 Assets Structure
 
 ```
-screenshots
+assets/images
 │
-├── splash.png
+├── splash_screen.png
 ├── login.png
 ├── register.png
 ├── home.png
@@ -371,11 +371,10 @@ screenshots
 ├── doctor_speciality.png
 ├── recommendation_doctors.png
 ├── doctor_details.png
-├── appointment.png
+├── appointments.png
 ├── chat.png
 ├── chat_details.png
 ├── profile.png
-├── medical_records.png
 ├── notifications.png
 └── settings.png
 ```

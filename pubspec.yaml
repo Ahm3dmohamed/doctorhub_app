@@ -131,25 +131,20 @@ flutter:
 flutter_launcher_icons:
   android: true
   ios: true
-  web:
-    generate: true
-  windows:
-    generate: true
-  macos:
-    generate: true
+  # web:
+  #   generate: true
+  # windows:
+  #   generate: true
+  # macos:
+  #   generate: true
 
-  # ── Light mode / default icon ──────────────────────────────────────────────
-  image_path: "assets/images/app_icon.png"
+ # ── Light mode / default icon 
+image_path: "assets/images/app_icon.png"
 
-  # ── Android adaptive icon (API 26+) — light mode ──────────────────────────
-  adaptive_icon_background: "#FFFFFF"
-  adaptive_icon_foreground: "assets/images/app_icon.png"
+# ── Android adaptive icon (API 26+) — light mode 
+adaptive_icon_background: "#FFFFFF"
+adaptive_icon_foreground: "assets/images/app_icon.png"
 
-  # ── Android adaptive icon — dark mode (Android 13 / API 33+) ─────────────
-  adaptive_icon_dark_background: "#0A0D12"
-  adaptive_icon_dark_foreground: "assets/images/app_icon.png"
-
-  # ── iOS dark mode icon (iOS 13+) ──────────────────────────────────────────
-  image_path_ios: "assets/images/app_icon.png"
-  image_path_ios_dark: "assets/images/app_icon.png"
-  remove_alpha_ios: true  # Required for Apple App Store submission
+# ── iOS 
+image_path_ios: "assets/images/app_icon.png"
+remove_alpha_ios: true  

@@ -3,10 +3,10 @@ import 'package:doctorhub_app/features/profile/data/models/profile_models.dart';
 
 abstract class ProfileMockData {
   static const UserProfileModel defaultUser = UserProfileModel(
-    name: 'Omar Ahmed',
-    email: 'omarahmed14@gmail.com',
+    name: 'Ahmed Hamada',
+    email: 'ahmedhamada23@gmail.com',
     avatarPath: PngImages.doctorImg,
-    phone: '+1 938756 878',
+    phone: '+201032695113',
   );
 
   static const List<MedicalRecordModel> thisMonthRecords = [

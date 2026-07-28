@@ -64,7 +64,7 @@ class _ProfileView extends StatelessWidget {
                         children: [
                           SizedBox(height: 50.h),
                           Text(
-                            user?.name ?? 'Ahmed Hamada',
+                            user?.name ?? "Ahmed Hamada",
                             textAlign: TextAlign.center,
                             style: GoogleFonts.inter(
                               fontSize: 20.sp,
@@ -77,7 +77,7 @@ class _ProfileView extends StatelessWidget {
 
                           /// Email
                           Text(
-                            user?.email ?? 'omarahmed14@gmail.com',
+                            user?.email ?? 'ahmedhamada23@gmail.com',
                             textAlign: TextAlign.center,
                             style: GoogleFonts.inter(
                               fontSize: 13.sp,
@@ -180,7 +180,7 @@ class _ItemDivider extends StatelessWidget {
     return Divider(
       height: 1,
       thickness: 1,
-      color: AppColors.inputBorderColor.withOpacity(0.5),
+      color: AppColors.inputBorderColor.withValues(alpha: 0.5),
     );
   }
 }
