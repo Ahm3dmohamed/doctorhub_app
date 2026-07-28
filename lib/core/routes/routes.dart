@@ -28,4 +28,11 @@ class Routes {
   static const String notificationSettings = '/notificationSettings';
   static const String faq = '/faq';
   static const String securitySettings = '/securitySettings';
+
+  // ── Messaging / Telemedicine ──────────────────────────────────────────────
+  static const String createMessage = '/createMessage';
+  static const String chat = '/chat';
+  static const String mediaGallery = '/mediaGallery';
+  static const String camera = '/camera';
+  static const String videoCall = '/videoCall';
 }

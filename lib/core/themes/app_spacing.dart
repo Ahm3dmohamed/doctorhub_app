@@ -19,7 +19,9 @@ abstract class AppSpacing {
   static double get s40 => 40.h;
   static double get s48 => 48.h;
 
-  /// Standard 24px outer horizontal padding specified by design system.
   static EdgeInsets get outerPadding =>
-      EdgeInsets.symmetric(horizontal: 24.w, vertical: 16.h);
+      EdgeInsets.symmetric(horizontal: 18.w, vertical: 14.h);
+
+  static EdgeInsets get pagePadding =>
+      EdgeInsets.symmetric(horizontal: 16.w, vertical: 20.h);
 }

@@ -25,11 +25,7 @@ class MyAppointmentPage extends StatelessWidget {
 class _MyAppointmentView extends StatelessWidget {
   const _MyAppointmentView();
 
-  static const List<String> _tabLabels = [
-    'Upcoming',
-    'Completed',
-    'Cancelled',
-  ];
+  static const List<String> _tabLabels = ['Upcoming', 'Completed', 'Cancelled'];
 
   @override
   Widget build(BuildContext context) {
@@ -132,9 +128,9 @@ class _AppointmentTabBar extends StatelessWidget {
         onTap: onTabChanged,
         isScrollable: true,
         tabAlignment: TabAlignment.start,
-        labelStyle: TextStyles.font13BlueSemiBold.copyWith(fontSize: 14.sp),
+        labelStyle: TextStyles.font13BlueSemiBold.copyWith(fontSize: 15.sp),
         unselectedLabelStyle: TextStyles.font13GrayRegular.copyWith(
-          fontSize: 14.sp,
+          fontSize: 15.sp,
         ),
         labelColor: AppColors.primaryColor,
         unselectedLabelColor: AppColors.subtleText,

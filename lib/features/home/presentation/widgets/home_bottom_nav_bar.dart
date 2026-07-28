@@ -23,7 +23,7 @@ class HomeBottomNavBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 86.h,
+      height: 80.h,
       child: Stack(
         alignment: Alignment.bottomCenter,
         clipBehavior: Clip.none,
@@ -155,4 +155,3 @@ class HomeBottomNavBar extends StatelessWidget {
     );
   }
 }
-
