@@ -5,24 +5,59 @@
 ### Modern Healthcare & Doctor Appointment Flutter Application
 
 <p align="center">
-A beautifully designed healthcare mobile application built with Flutter following <b>Clean Architecture</b>, <b>BLoC/Cubit</b>, and modern development best practices.
+A modern healthcare application built with <b>Flutter</b> using <b>Clean Architecture</b>, <b>BLoC/Cubit</b>, and reusable components to deliver a scalable and maintainable codebase.
 </p>
+
+<p align="center">
 
 <img src="https://img.shields.io/badge/Flutter-3.x-02569B?style=for-the-badge&logo=flutter"/>
 <img src="https://img.shields.io/badge/Dart-3.x-0175C2?style=for-the-badge&logo=dart"/>
-<img src="https://img.shields.io/badge/BLoC-State%20Management-40C4FF?style=for-the-badge"/>
-<img src="https://img.shields.io/badge/Clean%20Architecture-✔-success?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/Architecture-Clean-success?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/State%20Management-BLoC%20%7C%20Cubit-40C4FF?style=for-the-badge"/>
 <img src="https://img.shields.io/badge/Platform-Android%20%7C%20iOS-blue?style=for-the-badge"/>
+
+</p>
+
+<p align="center">
+
+A professional doctor appointment booking application that allows users to discover doctors, schedule appointments, search specialists, chat with doctors, manage profiles, and access healthcare services through a clean and intuitive interface.
+
+</p>
 
 </div>
 
 ---
 
-# 📱 Overview
+# 📑 Table of Contents
 
-DoctorHub is a modern healthcare Flutter application that enables users to discover doctors, browse medical specialties, schedule appointments, manage profiles, and access medical services through an intuitive and elegant user interface.
+- Overview
+- Features
+- Screenshots
+- Architecture
+- Folder Structure
+- Tech Stack
+- Packages
+- Getting Started
+- Roadmap
+- Contributing
+- Developer
+- License
 
-The project focuses on scalability, maintainability, and clean code by implementing **Clean Architecture**, **Cubit/BLoC**, dependency injection, and reusable UI components.
+---
+
+# 📖 Overview
+
+DoctorHub is a feature-rich Flutter healthcare application that provides users with an easy way to connect with doctors.
+
+The project demonstrates professional Flutter development practices including:
+
+- Clean Architecture
+- Feature-first Structure
+- Cubit/BLoC State Management
+- Responsive UI
+- Reusable Components
+- SOLID Principles
+- Scalable Codebase
 
 ---
 
@@ -33,39 +68,57 @@ The project focuses on scalability, maintainability, and clean code by implement
 - Login
 - Register
 - Form Validation
+- Forgot Password
 - Remember Me
-- Forgot Password UI
 - Social Login UI
 
 ---
 
 ## 🏠 Home
 
-- Welcome Dashboard
-- Doctor Specialties
-- Recommended Doctors
-- Search Button
+- Modern Dashboard
+- Medical Banner
+- Doctor Categories
+- Recommendation Doctors
 - Bottom Navigation
-- Modern Medical Banner
+- Quick Navigation
+
+---
+
+## 🔍 Search
+
+- Search Doctors
+- Search Specialities
+- Search Results
+- Real-time UI
 
 ---
 
 ## 👨‍⚕️ Doctors
 
-- Browse Doctors
-- Recommendation Section
-- Doctor Cards
+- Doctor List
+- Doctor Details
+- Recommendation Doctors
 - Ratings
 - Categories
-- Specialties
+- Experience
+- Available Schedule
+
+---
+
+## 💬 Chat
+
+- Chat List
+- Conversation Screen
+- Modern Messaging UI
 
 ---
 
 ## 📅 Appointments
 
-- Upcoming Appointments
-- Completed Appointments
-- Cancelled Appointments
+- Upcoming
+- Completed
+- Cancelled
 - Cancel Appointment
 - Reschedule Appointment
 
@@ -76,50 +129,152 @@ The project focuses on scalability, maintainability, and clean code by implement
 - Personal Information
 - Medical Records
 - Diagnostic Tests
-- Payment Section
+- Payment
 - Settings
 
 ---
 
-## 🎨 UI/UX
+## 🔔 Notifications
 
-- Responsive Design
-- Material Design 3
-- Smooth Navigation
-- Reusable Widgets
-- Beautiful Animations
-- Clean Layout
+- Notification List
+- Recent Activities
 
 ---
 
-# 🏗 Project Architecture
+## 🎨 UI Features
 
-The project follows **Clean Architecture**.
+- Responsive Layout
+- Material Design 3
+- Reusable Widgets
+- Custom Components
+- Smooth Navigation
+- Beautiful Animations
+
+---
+
+# 📸 Screenshots
+
+## 🚀 Authentication
+
+| Login | Register |
+|-------|----------|
+| <img src="images/login.png" width="250"/> | <img src="images/register.png" width="250"/> |
+
+---
+
+## 🏠 Home
+
+| Home | Search |
+|------|--------|
+| <img src="images/home.png" width="250"/> | <img src="images/search.png" width="250"/> |
+
+---
+
+## 👨‍⚕️ Doctors
+
+| Doctor Specialities | Recommendation Doctors |
+|--------------------|-------------------------|
+| <img src="images/doctor_speciality.png" width="250"/> | <img src="images/recommendation_doctors.png" width="250"/> |
+
+| Doctor Details |
+|----------------|
+| <img src="images/doctor_details.png" width="250"/> |
+
+---
+
+## 💬 Chat
+
+| Chat List | Chat Conversation |
+|----------|-------------------|
+| <img src="images/chat.png" width="250"/> | <img src="screenshots/chat_details.png" width="250"/> |
+
+---
+
+## 📅 Appointments
+
+| My Appointments |
+|-----------------|
+| <img src="images/appointment.png" width="250"/> |
+
+---
+
+## 👤 Profile
+
+| Profile | Medical Records |
+|----------|-----------------|
+| <img src="images/profile.png" width="250"/> | <img src="images/medical_records.png" width="250"/> |
+
+---
+
+## 🔔 Notifications
+
+| Notifications |
+|---------------|
+| <img src="images/notifications.png" width="250"/> |
+
+---
+
+## ⚙️ Settings
+
+| Settings |
+|----------|
+| <img src="images/settings.png" width="250"/> |
+
+---
+
+## ✨ Splash
+
+| Splash Screen |
+|---------------|
+| <img src="images/splash.png" width="250"/> |
+
+---
+
+# 🏗 Architecture
+
+The application follows **Clean Architecture** to separate business logic from presentation and data layers.
+
+```
+Presentation
+      │
+      ▼
+Domain
+      │
+      ▼
+Data
+```
+
+---
+
+# 📂 Folder Structure
 
 ```
 lib
 │
 ├── core
 │   ├── constants
-│   ├── helpers
 │   ├── routes
 │   ├── services
 │   ├── themes
-│   ├── widgets
-│   └── utils
+│   ├── utils
+│   └── widgets
 │
 ├── features
 │   ├── auth
 │   ├── home
+│   ├── search
+│   ├── doctor_speciality
+│   ├── recommendation_doctor
 │   ├── appointment
 │   ├── profile
-│   ├── search
-│   └── notifications
+│   ├── notification
+│   ├── chat
+│   └── settings
 │
 └── main.dart
 ```
 
-Each feature contains
+Each feature follows:
 
 ```
 feature
@@ -136,63 +291,30 @@ feature
 
 ---
 
-# 📸 Screenshots
-
-| Login | Register |
-|-------|----------|
-| <img src="screenshots/login.png" width="250"/> | <img src="screenshots/register.png" width="250"/> |
-
-| Home | Profile |
-|------|----------|
-| <img src="screenshots/home.png" width="250"/> | <img src="screenshots/profile.png" width="250"/> |
-
-| Appointments |
-|-------------|
-| <img src="screenshots/appointments.png" width="250"/> |
-
-> Save your screenshots inside
-
-```
-screenshots/
-```
-
-```
-screenshots
-│
-├── login.png
-├── register.png
-├── home.png
-├── profile.png
-└── appointments.png
-```
-
----
-
 # 🚀 Tech Stack
 
 - Flutter
 - Dart
-- Cubit / flutter_bloc
 - Clean Architecture
+- Cubit / flutter_bloc
 - Dependency Injection
-- Responsive UI
-- Material Design
+- REST API
+- Responsive Design
+- Material Design 3
 
 ---
 
 # 📦 Packages
 
-Examples:
-
 ```yaml
 flutter_bloc
 equatable
-get_it
 dio
-cached_network_image
-flutter_svg
-google_fonts
+get_it
 intl
+flutter_svg
+cached_network_image
+google_fonts
 ```
 
 ---
@@ -201,34 +323,42 @@ intl
 
 - Clean Architecture
 - SOLID Principles
-- Feature-first Structure
-- Reusable Components
-- Scalable Codebase
+- Feature-first Architecture
 - Separation of Concerns
+- DRY Principle
+- Reusable Widgets
+- Maintainable Code
+- Scalable Codebase
 
 ---
 
-# 📂 Getting Started
+# 🚀 Getting Started
 
-### Clone Repository
+## Clone Repository
 
 ```bash
 git clone https://github.com/Ahm3dmohamed/doctorhub_app.git
 ```
 
-### Open Project
+---
+
+## Navigate
 
 ```bash
 cd doctorhub_app
 ```
 
-### Install Packages
+---
+
+## Install Packages
 
 ```bash
 flutter pub get
 ```
 
-### Run
+---
+
+## Run
 
 ```bash
 flutter run
@@ -236,66 +366,126 @@ flutter run
 
 ---
 
-# 📌 Roadmap
+# 📁 Assets Structure
 
-- ✅ Authentication
-- ✅ Home Screen
-- ✅ Doctor Recommendation
-- ✅ Doctor Speciality
-- ✅ Search
-- ✅ Profile
-- ✅ Appointment
-- ⏳ Notifications
-- ⏳ Chat with Doctor
-- ⏳ Video Consultation
-- ⏳ Payment Gateway
-- ⏳ Medical History API
-- ⏳ Firebase Integration
+```
+screenshots
+│
+├── splash.png
+├── login.png
+├── register.png
+├── home.png
+├── search.png
+├── doctor_speciality.png
+├── recommendation_doctors.png
+├── doctor_details.png
+├── appointment.png
+├── chat.png
+├── chat_details.png
+├── profile.png
+├── medical_records.png
+├── notifications.png
+└── settings.png
+```
 
 ---
 
-# 💙 Why this Project?
+# 🛣 Roadmap
 
-This project demonstrates professional Flutter development practices including:
+### ✅ Completed
 
-- Feature-based Architecture
-- Clean Code
-- Scalable Project Structure
-- Modern UI Design
-- State Management using Cubit
-- Maintainable Codebase
-- Production-ready Folder Structure
+- Authentication
+- Home
+- Search
+- Doctor Categories
+- Recommendation Doctors
+- Profile
+- Appointments
+- Notifications
+- Chat UI
+- Clean Architecture
+- Cubit State Management
+
+### 🚧 Coming Soon
+
+- Firebase Authentication
+- Real Backend Integration
+- Push Notifications
+- Video Consultation
+- Voice Call
+- Online Payments
+- Doctor Reviews
+- Medical Reports
+- Dark Mode
+- Localization
+- AI Medical Assistant
+
+---
+
+# 🤝 Contributing
+
+Contributions are welcome!
+
+1. Fork the repository
+
+2. Create your feature branch
+
+```bash
+git checkout -b feature/new-feature
+```
+
+3. Commit your changes
+
+```bash
+git commit -m "feat: add new feature"
+```
+
+4. Push
+
+```bash
+git push origin feature/new-feature
+```
+
+5. Open a Pull Request
 
 ---
 
 # 👨‍💻 Developer
 
+<div align="center">
+
 ## Ahmed Mohamed
 
-Junior Flutter Mobile Engineer
+### Flutter Mobile Engineer
 
-- Flutter
-- Dart
-- Clean Architecture
-- Cubit / BLoC
-- REST APIs
-- Firebase
-- Responsive UI
+💙 Passionate about building scalable, maintainable, and beautiful Flutter applications using modern software architecture.
+
+### Skills
+
+Flutter • Dart • Clean Architecture • Cubit • BLoC • Firebase • REST APIs • Responsive UI • Git • GitHub
+
+</div>
 
 ---
 
 # ⭐ Support
 
-If you like this project, consider giving it a ⭐ on GitHub.
+If you found this project useful, please consider giving it a ⭐ on GitHub.
 
-It helps the project grow and motivates future improvements.
+It helps support the project and motivates future development.
+
+---
+
+# 📄 License
+
+This project is licensed under the **MIT License**.
 
 ---
 
 <div align="center">
 
-### Built with ❤️ using Flutter
+## Built with ❤️ using Flutter
 
-**Happy Coding 🚀**
+### ⭐ Don't forget to Star the Repository ⭐
 
 </div>
