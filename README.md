@@ -157,68 +157,68 @@ The project demonstrates professional Flutter development practices including:
 ## 🚀 Authentication
 
 | Login | Register |
-|-------|----------|
-| <img src="https://raw.githubusercontent.com/Ahm3dmohamed/doctorhub_app/development/assets/images/login.png" width="250"/> | <img src="https://raw.githubusercontent.com/Ahm3dmohamed/doctorhub_app/development/assets/images/register.png" width="250"/> |
+| :---: | :---: |
+| ![Login](assets/images/login.png) | ![Register](assets/images/register.png) |
 
 ---
 
 ## 🏠 Home
 
 | Home | Search |
-|------|--------|
-| <img src="https://raw.githubusercontent.com/Ahm3dmohamed/doctorhub_app/development/assets/images/home.png" width="250"/> | <img src="https://raw.githubusercontent.com/Ahm3dmohamed/doctorhub_app/development/assets/images/search.png" width="250"/> |
+| :---: | :---: |
+| ![Home](assets/images/home.png) | ![Search](assets/images/search.png) |
 
 ---
 
 ## 👨‍⚕️ Doctors
 
 | Doctor Specialities | Recommendation Doctors |
-|--------------------|-------------------------|
-| <img src="https://raw.githubusercontent.com/Ahm3dmohamed/doctorhub_app/development/assets/images/doctor_speciality.png" width="250"/> | <img src="https://raw.githubusercontent.com/Ahm3dmohamed/doctorhub_app/development/assets/images/recommendation_doctors.png" width="250"/> |
+| :---: | :---: |
+| ![Doctor Specialities](assets/images/doctor_speciality.png) | ![Recommendation Doctors](assets/images/recommendation_doctors.png) |
 
 | Doctor Details |
-|----------------|
-| <img src="https://raw.githubusercontent.com/Ahm3dmohamed/doctorhub_app/development/assets/images/doctor_details.png" width="250"/> |
+| :---: |
+| ![Doctor Details](assets/images/doctor_details.png) |
 
 ---
 
 ## 💬 Chat
 
 | Chat List | Chat Conversation |
-|----------|-------------------|
-| <img src="https://raw.githubusercontent.com/Ahm3dmohamed/doctorhub_app/development/assets/images/chat.png" width="250"/> | <img src="https://raw.githubusercontent.com/Ahm3dmohamed/doctorhub_app/development/assets/images/chat_details.png" width="250"/> |
+| :---: | :---: |
+| ![Chat List](assets/images/chat.png) | ![Chat Conversation](assets/images/chat_details.png) |
 
 ---
 
 ## 📅 Appointments
 
 | My Appointments |
-|-----------------|
-| <img src="https://raw.githubusercontent.com/Ahm3dmohamed/doctorhub_app/development/assets/images/appointments.png" width="250"/> |
+| :---: |
+| ![My Appointments](assets/images/appointments.png) |
 
 ---
 
 ## 👤 Profile
 
 | Profile |
-|----------|
-| <img src="https://raw.githubusercontent.com/Ahm3dmohamed/doctorhub_app/development/assets/images/profile.png" width="250"/> | 
+| :---: |
+| ![Profile](assets/images/profile.png) | 
 
 ---
 
 ## 🔔 Notifications
 
 | Notifications |
-|---------------|
-| <img src="https://raw.githubusercontent.com/Ahm3dmohamed/doctorhub_app/development/assets/images/notifications.png" width="250"/> |
+| :---: |
+| ![Notifications](assets/images/notifications.png) |
 
 ---
 
 ## ⚙️ Settings
 
 | Settings |
-|----------|
-| <img src="https://raw.githubusercontent.com/Ahm3dmohamed/doctorhub_app/development/assets/images/settings.png" width="250"/> |
+| :---: |
+| ![Settings](assets/images/settings.png) |
 
 ---
 
