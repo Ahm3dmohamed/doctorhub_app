@@ -174,7 +174,7 @@ The project demonstrates professional Flutter development practices including:
 
 | Doctor Specialities | Recommendation Doctors |
 | :---: | :---: |
-| ![Doctor Specialities](assets/images/doctor_specialit.png) | ![Recommendation Doctors](assets/images/recommendation_doctors.png) |
+| ![Doctor Specialities](assets/images/doctor_specialit.png) | ![Recommendation Doctors](assets/images/recommendations_doctor.png) |
 
 | Doctor Details |
 | :---: |
