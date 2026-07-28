@@ -158,7 +158,7 @@ The project demonstrates professional Flutter development practices including:
 
 | Login | Register |
 |-------|----------|
-| <img src="images/login.png" width="250"/> | <img src="images/register.png" width="250"/> |
+| <img src="assets/images/login.png" width="250"/> | <img src="assets/images/register.png" width="250"/> |
 
 ---
 
@@ -166,7 +166,7 @@ The project demonstrates professional Flutter development practices including:
 
 | Home | Search |
 |------|--------|
-| <img src="images/home.png" width="250"/> | <img src="images/search.png" width="250"/> |
+| <img src="assets/images/home.png" width="250"/> | <img src="assets/images/search.png" width="250"/> |
 
 ---
 
@@ -174,11 +174,11 @@ The project demonstrates professional Flutter development practices including:
 
 | Doctor Specialities | Recommendation Doctors |
 |--------------------|-------------------------|
-| <img src="images/doctor_speciality.png" width="250"/> | <img src="images/recommendation_doctors.png" width="250"/> |
+| <img src="assets/images/doctor_speciality.png" width="250"/> | <img src="assets/images/recommendation_doctors.png" width="250"/> |
 
 | Doctor Details |
 |----------------|
-| <img src="images/doctor_details.png" width="250"/> |
+| <img src="assets/images/doctor_details.png" width="250"/> |
 
 ---
 
@@ -186,7 +186,7 @@ The project demonstrates professional Flutter development practices including:
 
 | Chat List | Chat Conversation |
 |----------|-------------------|
-| <img src="images/chat.png" width="250"/> | <img src="screenshots/chat_details.png" width="250"/> |
+| <img src="assets/images/chat.png" width="250"/> | <img src="assets/images/chat_details.png" width="250"/> |
 
 ---
 
@@ -194,15 +194,15 @@ The project demonstrates professional Flutter development practices including:
 
 | My Appointments |
 |-----------------|
-| <img src="images/appointment.png" width="250"/> |
+| <img src="assets/images/appointment.png" width="250"/> |
 
 ---
 
 ## 👤 Profile
 
-| Profile | Medical Records |
-|----------|-----------------|
-| <img src="images/profile.png" width="250"/> | <img src="images/medical_records.png" width="250"/> |
+| Profile |
+|----------|
+| <img src="assets/images/profile.png" width="250"/> | 
 
 ---
 
@@ -210,7 +210,7 @@ The project demonstrates professional Flutter development practices including:
 
 | Notifications |
 |---------------|
-| <img src="images/notifications.png" width="250"/> |
+| <img src="assets/images/notifications.png" width="250"/> |
 
 ---
 
@@ -218,15 +218,7 @@ The project demonstrates professional Flutter development practices including:
 
 | Settings |
 |----------|
-| <img src="images/settings.png" width="250"/> |
-
----
-
-## ✨ Splash
-
-| Splash Screen |
-|---------------|
-| <img src="images/splash.png" width="250"/> |
+| <img src="assets/images/settings.png" width="250"/> |
 
 ---
 
