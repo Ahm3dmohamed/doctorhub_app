@@ -23,8 +23,9 @@ class SettingsItemTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color =
-        isDestructive ? const Color(0xFFFF4D4F) : AppColors.textPrimary;
+    final color = isDestructive
+        ? const Color(0xFFFF4D4F)
+        : AppColors.textPrimary;
 
     return InkWell(
       onTap: onTap,
@@ -34,11 +35,7 @@ class SettingsItemTile extends StatelessWidget {
         padding: EdgeInsets.symmetric(vertical: 16.h),
         child: Row(
           children: [
-            Icon(
-              icon,
-              size: 22.r,
-              color: color,
-            ),
+            Icon(icon, size: 22.r, color: color),
             SizedBox(width: 16.w),
             Expanded(
               child: Text(

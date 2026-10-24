@@ -39,16 +39,13 @@ class BookingStepperBar extends StatelessWidget {
                         color: isCompleted
                             ? const Color(0xFF22C55E) // Green for finished
                             : isActive
-                                ? AppColors.primaryColor // Blue for active
-                                : AppColors.inputBorderColor,
+                            ? AppColors
+                                  .primaryColor // Blue for active
+                            : AppColors.inputBorderColor,
                       ),
                       child: Center(
                         child: isCompleted
-                            ? Icon(
-                                Icons.check,
-                                color: Colors.white,
-                                size: 16.r,
-                              )
+                            ? Icon(Icons.check, color: Colors.white, size: 16.r)
                             : Text(
                                 '${index + 1}',
                                 style: GoogleFonts.inter(
@@ -66,8 +63,9 @@ class BookingStepperBar extends StatelessWidget {
                       _stepTitles[index],
                       style: GoogleFonts.inter(
                         fontSize: 11.sp,
-                        fontWeight:
-                            (isActive || isCompleted) ? FontWeight.w600 : FontWeight.w400,
+                        fontWeight: (isActive || isCompleted)
+                            ? FontWeight.w600
+                            : FontWeight.w400,
                         color: (isActive || isCompleted)
                             ? AppColors.textPrimary
                             : AppColors.subtleText,

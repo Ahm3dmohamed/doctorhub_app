@@ -81,10 +81,7 @@ class DoctorLocationTabContent extends StatelessWidget {
         alignment: Alignment.center,
         children: [
           // Background Map Graphic Simulation
-          CustomPaint(
-            size: Size.infinite,
-            painter: _MapPainter(),
-          ),
+          CustomPaint(size: Size.infinite, painter: _MapPainter()),
 
           // Central Red Pin Marker with pulse glow shadow
           Column(

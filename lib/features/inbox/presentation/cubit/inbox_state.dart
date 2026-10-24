@@ -2,10 +2,7 @@ import 'package:doctorhub_app/features/inbox/data/models/conversation_model.dart
 
 /// Immutable state for the Inbox screen.
 class InboxState {
-  const InboxState({
-    required this.conversations,
-    this.searchQuery = '',
-  });
+  const InboxState({required this.conversations, this.searchQuery = ''});
 
   final List<ConversationModel> conversations;
 

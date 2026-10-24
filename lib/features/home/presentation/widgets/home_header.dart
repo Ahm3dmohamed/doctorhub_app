@@ -19,15 +19,9 @@ class HomeHeader extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                'Hi, $userName!',
-                style: TextStyles.font24BlackBold,
-              ),
+              Text('Hi, $userName!', style: TextStyles.font24BlackBold),
               SizedBox(height: AppSpacing.s4),
-              Text(
-                'How Are you Today?',
-                style: TextStyles.font14GrayRegular,
-              ),
+              Text('How Are you Today?', style: TextStyles.font14GrayRegular),
             ],
           ),
         ),

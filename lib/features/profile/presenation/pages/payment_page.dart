@@ -60,10 +60,7 @@ class PaymentPage extends StatelessWidget {
               SizedBox(height: 16.h),
 
               // Add New Payment Method Action Button
-              AppPrimaryButton(
-                label: 'Add New',
-                onPressed: () {},
-              ),
+              AppPrimaryButton(label: 'Add New', onPressed: () {}),
               SizedBox(height: 16.h),
             ],
           ),

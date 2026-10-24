@@ -117,8 +117,10 @@ class SummaryStepContent extends StatelessWidget {
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(20.r),
                     ),
-                    padding:
-                        EdgeInsets.symmetric(horizontal: 16.w, vertical: 6.h),
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 16.w,
+                      vertical: 6.h,
+                    ),
                   ),
                   child: Text(
                     'Change',

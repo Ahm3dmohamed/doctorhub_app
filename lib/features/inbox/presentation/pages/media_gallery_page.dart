@@ -8,11 +8,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-/// Full-screen Media Gallery / file picker page.
-///
-/// Three tabs: Gallery · Document · Recent.
-/// Reuses [GalleryGrid] for the image grid.
-/// Stateful-only for local tab + selection management — no Cubit needed.
 class MediaGalleryPage extends StatefulWidget {
   const MediaGalleryPage({super.key});
 

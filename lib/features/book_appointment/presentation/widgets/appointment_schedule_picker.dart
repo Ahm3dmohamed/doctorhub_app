@@ -154,7 +154,11 @@ class _DateCarousel extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Icon(CupertinoIcons.chevron_left, size: 18.r, color: AppColors.subtleText),
+        Icon(
+          CupertinoIcons.chevron_left,
+          size: 18.r,
+          color: AppColors.subtleText,
+        ),
         SizedBox(width: 4.w),
         Expanded(
           child: SingleChildScrollView(
@@ -216,7 +220,11 @@ class _DateCarousel extends StatelessWidget {
           ),
         ),
         SizedBox(width: 4.w),
-        Icon(CupertinoIcons.chevron_right, size: 18.r, color: AppColors.subtleText),
+        Icon(
+          CupertinoIcons.chevron_right,
+          size: 18.r,
+          color: AppColors.subtleText,
+        ),
       ],
     );
   }

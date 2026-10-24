@@ -100,7 +100,8 @@ class PaymentStepContent extends StatelessWidget {
           cubit.selectPaymentMethod(BookAppointmentMockData.defaultPaypal);
         } else if (category == PaymentCategory.creditCard) {
           cubit.selectPaymentMethod(
-              BookAppointmentMockData.creditCardOptions.first);
+            BookAppointmentMockData.creditCardOptions.first,
+          );
         }
       },
       child: Row(
@@ -152,9 +153,7 @@ class PaymentStepContent extends StatelessWidget {
           children: [
             Icon(
               CupertinoIcons.creditcard_fill,
-              color: isSelected
-                  ? AppColors.primaryColor
-                  : AppColors.subtleText,
+              color: isSelected ? AppColors.primaryColor : AppColors.subtleText,
               size: 20.r,
             ),
             SizedBox(width: AppSpacing.s12),
@@ -163,8 +162,7 @@ class PaymentStepContent extends StatelessWidget {
                 card.title,
                 style: GoogleFonts.inter(
                   fontSize: 13.sp,
-                  fontWeight:
-                      isSelected ? FontWeight.w600 : FontWeight.w400,
+                  fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
                   color: AppColors.textPrimary,
                 ),
               ),

@@ -104,9 +104,7 @@ class _PersonalInformationPageState extends State<PersonalInformationPage> {
               SizedBox(height: 16.h),
 
               // Phone Field with Flag Prefix
-              _buildPhoneInputField(
-                controller: _phoneController,
-              ),
+              _buildPhoneInputField(controller: _phoneController),
 
               SizedBox(height: 16.h),
               Text(
@@ -162,9 +160,7 @@ class _PersonalInformationPageState extends State<PersonalInformationPage> {
     );
   }
 
-  Widget _buildPhoneInputField({
-    required TextEditingController controller,
-  }) {
+  Widget _buildPhoneInputField({required TextEditingController controller}) {
     return Container(
       decoration: BoxDecoration(
         color: AppColors.inputFillColor,
@@ -186,11 +182,7 @@ class _PersonalInformationPageState extends State<PersonalInformationPage> {
             ],
           ),
           SizedBox(width: 12.w),
-          Container(
-            width: 1,
-            height: 20.h,
-            color: AppColors.inputBorderColor,
-          ),
+          Container(width: 1, height: 20.h, color: AppColors.inputBorderColor),
           SizedBox(width: 12.w),
           Expanded(
             child: TextField(

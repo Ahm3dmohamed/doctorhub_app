@@ -183,10 +183,7 @@ class _VideoCallPageState extends State<VideoCallPage> {
                           size: 28.r,
                         ),
                       )
-                    : Image.asset(
-                        PngImages.doctorImage,
-                        fit: BoxFit.cover,
-                      ),
+                    : Image.asset(PngImages.doctorImage, fit: BoxFit.cover),
               ),
             ),
           ),
@@ -198,11 +195,7 @@ class _VideoCallPageState extends State<VideoCallPage> {
             right: 0,
             child: SafeArea(
               child: Padding(
-                padding: EdgeInsets.only(
-                  left: 20.w,
-                  right: 20.w,
-                  bottom: 24.h,
-                ),
+                padding: EdgeInsets.only(left: 20.w, right: 20.w, bottom: 24.h),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [

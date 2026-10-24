@@ -1,5 +1,4 @@
-import 'dart:math';
-
+import 'package:doctorhub_app/core/di/injection_container.dart';
 import 'package:doctorhub_app/core/routes/routes.dart';
 import 'package:doctorhub_app/core/themes/colors.dart';
 import 'package:doctorhub_app/features/profile/presenation/cubit/profile_cubit.dart';
@@ -22,7 +21,8 @@ class ProfilePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) => ProfileCubit(),
+      create: (_) =>
+          sl.isRegistered<ProfileCubit>() ? sl<ProfileCubit>() : ProfileCubit(),
       child: const _ProfileView(),
     );
   }

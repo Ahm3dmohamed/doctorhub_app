@@ -5,15 +5,17 @@ import 'package:doctorhub_app/core/themes/styles.dart';
 import 'package:flutter/material.dart';
 
 /// Generic primary action button used across all auth screens.
-/// Accepts [label] to remain screen-agnostic.
+/// Accepts [label] and optional [isLoading] to remain screen-agnostic.
 class AuthPrimaryButton extends StatefulWidget {
   final String label;
   final VoidCallback? onPressed;
+  final bool isLoading;
 
   const AuthPrimaryButton({
     super.key,
     required this.label,
     this.onPressed,
+    this.isLoading = false,
   });
 
   @override
@@ -25,8 +27,10 @@ class _AuthPrimaryButtonState extends State<AuthPrimaryButton> {
 
   @override
   Widget build(BuildContext context) {
+    final isDisabled = widget.isLoading || widget.onPressed == null;
+
     return AnimatedScale(
-      scale: _isPressed ? 0.98 : 1.0,
+      scale: _isPressed && !isDisabled ? 0.98 : 1.0,
       duration: const Duration(milliseconds: 100),
       child: Container(
         width: double.infinity,
@@ -42,29 +46,39 @@ class _AuthPrimaryButtonState extends State<AuthPrimaryButton> {
           ],
         ),
         child: ElevatedButton(
-          onPressed: widget.onPressed,
+          onPressed: isDisabled ? null : widget.onPressed,
           onHover: (hovering) {
-            setState(() {
-              _isPressed = hovering;
-            });
+            if (!isDisabled) {
+              setState(() {
+                _isPressed = hovering;
+              });
+            }
           },
           style: ElevatedButton.styleFrom(
             backgroundColor: AppColors.primaryColor,
+            disabledBackgroundColor: AppColors.primaryColor.withValues(
+              alpha: 0.7,
+            ),
             foregroundColor: Colors.white,
             elevation: 0,
-            shape: RoundedRectangleBorder(
-              borderRadius: AppRadius.border16,
-            ),
-            padding: EdgeInsets.symmetric(
-              vertical: AppSpacing.s14,
-            ),
+            shape: RoundedRectangleBorder(borderRadius: AppRadius.border16),
+            padding: EdgeInsets.symmetric(vertical: AppSpacing.s14),
           ),
-          child: Text(
-            widget.label,
-            style: TextStyles.font16WhiteSemiBold.copyWith(
-              letterSpacing: 0.3,
-            ),
-          ),
+          child: widget.isLoading
+              ? const SizedBox(
+                  width: 22,
+                  height: 22,
+                  child: CircularProgressIndicator(
+                    strokeWidth: 2.2,
+                    valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                  ),
+                )
+              : Text(
+                  widget.label,
+                  style: TextStyles.font16WhiteSemiBold.copyWith(
+                    letterSpacing: 0.3,
+                  ),
+                ),
         ),
       ),
     );

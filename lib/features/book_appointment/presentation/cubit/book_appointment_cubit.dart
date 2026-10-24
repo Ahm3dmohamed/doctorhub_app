@@ -7,15 +7,15 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 class BookAppointmentCubit extends Cubit<BookAppointmentState> {
   BookAppointmentCubit({DoctorModel? doctor})
-      : super(
-          BookAppointmentState(
-            currentStep: 0,
-            booking: BookAppointmentMockData.getDefaultBooking(doctor),
-            selectedDateNum: '08',
-            selectedTimeSlot: '08.30 AM',
-            selectedPaymentCategory: PaymentCategory.creditCard,
-          ),
-        );
+    : super(
+        BookAppointmentState(
+          currentStep: 0,
+          booking: BookAppointmentMockData.getDefaultBooking(doctor),
+          selectedDateNum: '08',
+          selectedTimeSlot: '08.30 AM',
+          selectedPaymentCategory: PaymentCategory.creditCard,
+        ),
+      );
 
   void goToStep(int step) {
     if (step >= 0 && step <= 2) {
@@ -25,23 +25,27 @@ class BookAppointmentCubit extends Cubit<BookAppointmentState> {
 
   void selectDate(String day, String dateNum) {
     final formattedDate = '$day, $dateNum May 2023';
-    emit(state.copyWith(
-      selectedDateNum: dateNum,
-      booking: state.booking.copyWith(selectedDate: formattedDate),
-    ));
+    emit(
+      state.copyWith(
+        selectedDateNum: dateNum,
+        booking: state.booking.copyWith(selectedDate: formattedDate),
+      ),
+    );
   }
 
   void selectTimeSlot(String time) {
-    emit(state.copyWith(
-      selectedTimeSlot: time,
-      booking: state.booking.copyWith(selectedTime: time),
-    ));
+    emit(
+      state.copyWith(
+        selectedTimeSlot: time,
+        booking: state.booking.copyWith(selectedTime: time),
+      ),
+    );
   }
 
   void selectAppointmentType(AppointmentType type) {
-    emit(state.copyWith(
-      booking: state.booking.copyWith(appointmentType: type),
-    ));
+    emit(
+      state.copyWith(booking: state.booking.copyWith(appointmentType: type)),
+    );
   }
 
   void selectPaymentCategory(PaymentCategory category) {
@@ -49,9 +53,11 @@ class BookAppointmentCubit extends Cubit<BookAppointmentState> {
   }
 
   void selectPaymentMethod(PaymentMethodModel method) {
-    emit(state.copyWith(
-      selectedPaymentCategory: method.category,
-      booking: state.booking.copyWith(paymentMethod: method),
-    ));
+    emit(
+      state.copyWith(
+        selectedPaymentCategory: method.category,
+        booking: state.booking.copyWith(paymentMethod: method),
+      ),
+    );
   }
 }

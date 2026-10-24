@@ -10,11 +10,7 @@ class OtpPinFields extends StatefulWidget {
   final ValueChanged<String>? onChanged;
   final ValueChanged<String>? onCompleted;
 
-  const OtpPinFields({
-    super.key,
-    this.onChanged,
-    this.onCompleted,
-  });
+  const OtpPinFields({super.key, this.onChanged, this.onCompleted});
 
   @override
   State<OtpPinFields> createState() => _OtpPinFieldsState();

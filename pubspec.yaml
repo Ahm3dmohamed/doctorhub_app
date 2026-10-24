@@ -69,6 +69,7 @@ dependencies:
   flutter_secure_storage: ^9.2.2
   # easy way to add shimmer effect
   shimmer: ^3.0.0
+  supabase_flutter: ^2.18.3
 
 dev_dependencies:
   flutter_test:

@@ -80,8 +80,11 @@ class _GalleryCell extends StatelessWidget {
               fit: BoxFit.cover,
               errorBuilder: (_, __, ___) => Container(
                 color: AppColors.inputFillColor,
-                child: Icon(Icons.image_outlined,
-                    color: AppColors.subtleText, size: 28.r),
+                child: Icon(
+                  Icons.image_outlined,
+                  color: AppColors.subtleText,
+                  size: 28.r,
+                ),
               ),
             ),
           ),

@@ -7,10 +7,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 class ProfileAvatarPicker extends StatelessWidget {
   final VoidCallback? onEditTap;
 
-  const ProfileAvatarPicker({
-    super.key,
-    this.onEditTap,
-  });
+  const ProfileAvatarPicker({super.key, this.onEditTap});
 
   @override
   Widget build(BuildContext context) {
@@ -41,10 +38,7 @@ class ProfileAvatarPicker extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: AppColors.scaffoldBackgroundColor,
                   shape: BoxShape.circle,
-                  border: Border.all(
-                    color: AppColors.primaryColor,
-                    width: 1.5,
-                  ),
+                  border: Border.all(color: AppColors.primaryColor, width: 1.5),
                 ),
                 child: Icon(
                   CupertinoIcons.pencil,

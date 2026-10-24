@@ -33,16 +33,12 @@ class AppPrimaryButton extends StatelessWidget {
           backgroundColor: AppColors.primaryColor,
           foregroundColor: Colors.white,
           elevation: 0,
-          shape: RoundedRectangleBorder(
-            borderRadius: AppRadius.border16,
-          ),
+          shape: RoundedRectangleBorder(borderRadius: AppRadius.border16),
           padding: EdgeInsets.symmetric(vertical: AppSpacing.s14),
         ),
         child: Text(
           label,
-          style: TextStyles.font16WhiteSemiBold.copyWith(
-            letterSpacing: 0.3,
-          ),
+          style: TextStyles.font16WhiteSemiBold.copyWith(letterSpacing: 0.3),
         ),
       ),
     );

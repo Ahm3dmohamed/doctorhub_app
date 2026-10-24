@@ -111,10 +111,9 @@ class _DoctorDetailsView extends StatelessWidget {
               child: AppPrimaryButton(
                 label: 'Make An Appointment',
                 onPressed: () {
-                  Navigator.of(context).pushNamed(
-                    Routes.bookAppointment,
-                    arguments: doctor,
-                  );
+                  Navigator.of(
+                    context,
+                  ).pushNamed(Routes.bookAppointment, arguments: doctor);
                 },
               ),
             ),

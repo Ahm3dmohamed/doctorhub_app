@@ -113,10 +113,7 @@ class _FillProfilePageState extends State<FillProfilePage> {
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            Text(
-                              '🇬🇧',
-                              style: TextStyle(fontSize: 18.sp),
-                            ),
+                            Text('🇬🇧', style: TextStyle(fontSize: 18.sp)),
                             SizedBox(width: 4.w),
                             Icon(
                               CupertinoIcons.chevron_down,

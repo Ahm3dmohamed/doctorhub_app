@@ -7,14 +7,14 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 /// (cancel, reschedule) for the My Appointment screen.
 class MyAppointmentCubit extends Cubit<MyAppointmentState> {
   MyAppointmentCubit()
-      : super(
-          const MyAppointmentState(
-            selectedTabIndex: 0,
-            upcomingList: MyAppointmentMockData.upcoming,
-            completedList: MyAppointmentMockData.completed,
-            cancelledList: MyAppointmentMockData.cancelled,
-          ),
-        );
+    : super(
+        const MyAppointmentState(
+          selectedTabIndex: 0,
+          upcomingList: MyAppointmentMockData.upcoming,
+          completedList: MyAppointmentMockData.completed,
+          cancelledList: MyAppointmentMockData.cancelled,
+        ),
+      );
 
   // ── Tab ─────────────────────────────────────────────────────────────────────
 
@@ -30,10 +30,12 @@ class MyAppointmentCubit extends Cubit<MyAppointmentState> {
     final appointment = state.upcomingList.firstWhere((a) => a.id == id);
     final updated = appointment.copyWith(status: AppointmentStatus.cancelled);
 
-    emit(state.copyWith(
-      upcomingList: state.upcomingList.where((a) => a.id != id).toList(),
-      cancelledList: [updated, ...state.cancelledList],
-    ));
+    emit(
+      state.copyWith(
+        upcomingList: state.upcomingList.where((a) => a.id != id).toList(),
+        cancelledList: [updated, ...state.cancelledList],
+      ),
+    );
   }
 
   /// Updates an upcoming appointment's date and time after reschedule.

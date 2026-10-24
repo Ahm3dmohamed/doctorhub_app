@@ -7,10 +7,7 @@ import 'package:flutter/material.dart';
 class LoginButton extends StatefulWidget {
   final VoidCallback? onPressed;
 
-  const LoginButton({
-    super.key,
-    this.onPressed,
-  });
+  const LoginButton({super.key, this.onPressed});
 
   @override
   State<LoginButton> createState() => _LoginButtonState();
@@ -48,18 +45,12 @@ class _LoginButtonState extends State<LoginButton> {
             backgroundColor: AppColors.primaryColor,
             foregroundColor: Colors.white,
             elevation: 0,
-            shape: RoundedRectangleBorder(
-              borderRadius: AppRadius.border16,
-            ),
-            padding: EdgeInsets.symmetric(
-              vertical: AppSpacing.s14,
-            ),
+            shape: RoundedRectangleBorder(borderRadius: AppRadius.border16),
+            padding: EdgeInsets.symmetric(vertical: AppSpacing.s14),
           ),
           child: Text(
             'Log In',
-            style: TextStyles.font16WhiteSemiBold.copyWith(
-              letterSpacing: 0.3,
-            ),
+            style: TextStyles.font16WhiteSemiBold.copyWith(letterSpacing: 0.3),
           ),
         ),
       ),

@@ -152,11 +152,7 @@ class _ChatInputBarState extends State<ChatInputBar> {
               child: IconButton(
                 onPressed: _hasText ? _handleSend : null,
                 padding: EdgeInsets.zero,
-                icon: Icon(
-                  Icons.send_rounded,
-                  color: Colors.white,
-                  size: 20.r,
-                ),
+                icon: Icon(Icons.send_rounded, color: Colors.white, size: 20.r),
               ),
             ),
           ],

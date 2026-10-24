@@ -5,7 +5,8 @@ import 'package:doctorhub_app/features/home/data/models/doctor_model.dart';
 
 abstract class DoctorDetailsMockData {
   static DoctorDetailsModel getDoctorDetails(DoctorModel? baseDoctor) {
-    final doctor = baseDoctor ??
+    final doctor =
+        baseDoctor ??
         const DoctorModel(
           name: 'Dr. Randy Wigham',
           speciality: 'General',

@@ -30,8 +30,9 @@ class MessageBubble extends StatelessWidget {
     return Align(
       alignment: message.isMe ? Alignment.centerRight : Alignment.centerLeft,
       child: Column(
-        crossAxisAlignment:
-            message.isMe ? CrossAxisAlignment.end : CrossAxisAlignment.start,
+        crossAxisAlignment: message.isMe
+            ? CrossAxisAlignment.end
+            : CrossAxisAlignment.start,
         children: [
           _buildBubble(context),
           SizedBox(height: AppSpacing.s4),
@@ -64,9 +65,17 @@ class MessageBubble extends StatelessWidget {
     const small = Radius.circular(4);
     return message.isMe
         ? const BorderRadius.only(
-            topLeft: r, topRight: r, bottomLeft: r, bottomRight: small)
+            topLeft: r,
+            topRight: r,
+            bottomLeft: r,
+            bottomRight: small,
+          )
         : const BorderRadius.only(
-            topLeft: small, topRight: r, bottomLeft: r, bottomRight: r);
+            topLeft: small,
+            topRight: r,
+            bottomLeft: r,
+            bottomRight: r,
+          );
   }
 }
 
@@ -131,8 +140,11 @@ class _ImageGridContent extends StatelessWidget {
                     fit: BoxFit.cover,
                     errorBuilder: (_, __, ___) => Container(
                       color: AppColors.inputFillColor,
-                      child: Icon(Icons.image_outlined,
-                          color: AppColors.subtleText, size: 24.r),
+                      child: Icon(
+                        Icons.image_outlined,
+                        color: AppColors.subtleText,
+                        size: 24.r,
+                      ),
                     ),
                   ),
                 ),
@@ -153,8 +165,9 @@ class _FileContent extends StatelessWidget {
   Widget build(BuildContext context) {
     final isMe = message.isMe;
     final textColor = isMe ? Colors.white : AppColors.textPrimary;
-    final subTextColor =
-        isMe ? Colors.white.withValues(alpha: 0.75) : AppColors.subtleText;
+    final subTextColor = isMe
+        ? Colors.white.withValues(alpha: 0.75)
+        : AppColors.subtleText;
 
     return Padding(
       padding: EdgeInsets.symmetric(
@@ -232,10 +245,7 @@ class _Timestamp extends StatelessWidget {
   Widget build(BuildContext context) {
     return Text(
       DateFormat('hh:mm a').format(timestamp),
-      style: GoogleFonts.inter(
-        fontSize: 10.sp,
-        color: AppColors.subtleText,
-      ),
+      style: GoogleFonts.inter(fontSize: 10.sp, color: AppColors.subtleText),
     );
   }
 }

@@ -54,8 +54,9 @@ class ProfileTabSwitch extends StatelessWidget {
                     tabLabels[index],
                     style: GoogleFonts.inter(
                       fontSize: 13.sp,
-                      fontWeight:
-                          isSelected ? FontWeight.w600 : FontWeight.w400,
+                      fontWeight: isSelected
+                          ? FontWeight.w600
+                          : FontWeight.w400,
                       color: isSelected
                           ? AppColors.textPrimary
                           : AppColors.subtleText,

@@ -40,11 +40,7 @@ class _SpecialityItem extends StatelessWidget {
             color: item.bgColor,
             shape: BoxShape.circle,
           ),
-          child: Icon(
-            item.icon,
-            size: 28.r,
-            color: item.iconColor,
-          ),
+          child: Icon(item.icon, size: 28.r, color: item.iconColor),
         ),
         SizedBox(height: AppSpacing.s8),
         Text(

@@ -45,9 +45,7 @@ class _GiveRateBottomSheetState extends State<GiveRateBottomSheet> {
       child: Container(
         decoration: BoxDecoration(
           color: AppColors.scaffoldBackgroundColor,
-          borderRadius: const BorderRadius.vertical(
-            top: Radius.circular(24),
-          ),
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
         ),
         padding: EdgeInsets.fromLTRB(24.w, 20.h, 24.w, 32.h),
         child: Column(

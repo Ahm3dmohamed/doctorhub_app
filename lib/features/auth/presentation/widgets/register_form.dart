@@ -1,5 +1,6 @@
 import 'package:doctorhub_app/core/routes/routes.dart';
 import 'package:doctorhub_app/core/themes/app_spacing.dart';
+import 'package:doctorhub_app/core/utils/extensions/navigation.dart';
 import 'package:doctorhub_app/features/auth/presentation/cubit/register_cubit.dart';
 import 'package:doctorhub_app/features/auth/presentation/cubit/register_state.dart';
 import 'package:doctorhub_app/features/auth/presentation/widgets/auth_header.dart';
@@ -13,10 +14,8 @@ import 'package:doctorhub_app/features/auth/presentation/widgets/terms_widget.da
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../core/utils/extensions/navigation.dart';
-
 /// Composable Register form widget.
-/// Wires all shared and register-specific widgets using [RegisterCubit] for UI state.
+/// Wires all shared and register-specific widgets using [RegisterCubit] for UI and Supabase sign-up.
 class RegisterForm extends StatelessWidget {
   final GlobalKey<FormState> formKey;
   final TextEditingController emailController;
@@ -31,13 +30,62 @@ class RegisterForm extends StatelessWidget {
     required this.phoneController,
   });
 
+  void _onRegisterPressed(BuildContext context) {
+    if (formKey.currentState?.validate() ?? false) {
+      FocusScope.of(context).unfocus();
+      context.read<RegisterCubit>().register(
+        email: emailController.text,
+        password: passwordController.text,
+        phone: phoneController.text,
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Form(
       key: formKey,
-      child: BlocBuilder<RegisterCubit, RegisterState>(
-        buildWhen: (previous, current) =>
-            previous.isPasswordVisible != current.isPasswordVisible,
+      child: BlocConsumer<RegisterCubit, RegisterState>(
+        listener: (context, state) {
+          if (state.isSuccess) {
+            context.pushReplacementNamed(Routes.home);
+          } else if (state.isConfirmationEmailSent) {
+            showDialog(
+              context: context,
+              barrierDismissible: false,
+              builder: (ctx) => AlertDialog(
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                title: const Text('Account Created'),
+                content: const Text(
+                  'Your account has been created. A verification link was sent to your email. Please verify your email before logging in.',
+                ),
+                actions: [
+                  TextButton(
+                    onPressed: () {
+                      Navigator.of(ctx).pop();
+                      context.pushReplacementNamed(Routes.login);
+                    },
+                    child: const Text('Go to Login'),
+                  ),
+                ],
+              ),
+            );
+          } else if (state.isFailure && state.errorMessage != null) {
+            ScaffoldMessenger.of(context).hideCurrentSnackBar();
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(state.errorMessage!),
+                backgroundColor: Colors.redAccent,
+                behavior: SnackBarBehavior.floating,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+              ),
+            );
+          }
+        },
         builder: (context, state) {
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -76,11 +124,8 @@ class RegisterForm extends StatelessWidget {
               // ── Primary CTA ───────────────────────────────────────────────
               AuthPrimaryButton(
                 label: 'Create Account',
-                onPressed: () {
-                  if (formKey.currentState?.validate() ?? false) {
-                    context.pushReplacementNamed(Routes.home);
-                  }
-                },
+                isLoading: state.isLoading,
+                onPressed: () => _onRegisterPressed(context),
               ),
 
               SizedBox(height: AppSpacing.s32),

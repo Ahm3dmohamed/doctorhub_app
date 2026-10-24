@@ -9,11 +9,7 @@ class AuthHeader extends StatelessWidget {
   final String title;
   final String subtitle;
 
-  const AuthHeader({
-    super.key,
-    required this.title,
-    required this.subtitle,
-  });
+  const AuthHeader({super.key, required this.title, required this.subtitle});
 
   @override
   Widget build(BuildContext context) {
@@ -31,9 +27,7 @@ class AuthHeader extends StatelessWidget {
         SizedBox(height: AppSpacing.s8),
         Text(
           subtitle,
-          style: TextStyles.font14GrayRegular.copyWith(
-            height: 1.5,
-          ),
+          style: TextStyles.font14GrayRegular.copyWith(height: 1.5),
         ),
       ],
     );

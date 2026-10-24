@@ -11,10 +11,7 @@ import 'package:flutter/services.dart';
 class PhoneField extends StatelessWidget {
   final TextEditingController? controller;
 
-  const PhoneField({
-    super.key,
-    this.controller,
-  });
+  const PhoneField({super.key, this.controller});
 
   @override
   Widget build(BuildContext context) {
@@ -23,9 +20,7 @@ class PhoneField extends StatelessWidget {
       keyboardType: TextInputType.phone,
       textInputAction: TextInputAction.done,
       style: TextStyles.font14DarkBlueMedium,
-      inputFormatters: [
-        FilteringTextInputFormatter.digitsOnly,
-      ],
+      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
       validator: (value) {
         if (value == null || value.trim().isEmpty) {
           return 'Please enter your phone number';

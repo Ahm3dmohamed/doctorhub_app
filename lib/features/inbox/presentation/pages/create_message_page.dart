@@ -37,12 +37,12 @@ class _CreateMessagePageState extends State<CreateMessagePage> {
       _filtered = q.isEmpty
           ? InboxMockData.doctorContacts
           : InboxMockData.doctorContacts
-              .where(
-                (d) =>
-                    d.doctorName.toLowerCase().contains(q) ||
-                    d.speciality.toLowerCase().contains(q),
-              )
-              .toList();
+                .where(
+                  (d) =>
+                      d.doctorName.toLowerCase().contains(q) ||
+                      d.speciality.toLowerCase().contains(q),
+                )
+                .toList();
     });
   }
 
@@ -92,10 +92,9 @@ class _CreateMessagePageState extends State<CreateMessagePage> {
                     itemCount: _filtered.length,
                     itemBuilder: (context, i) => DoctorContactTile(
                       contact: _filtered[i],
-                      onTap: () => Navigator.of(context).pushNamed(
-                        Routes.chat,
-                        arguments: _filtered[i],
-                      ),
+                      onTap: () => Navigator.of(
+                        context,
+                      ).pushNamed(Routes.chat, arguments: _filtered[i]),
                     ),
                   ),
           ),
@@ -118,8 +117,11 @@ class _CreateMessageAppBar extends StatelessWidget
       backgroundColor: AppColors.scaffoldBackgroundColor,
       elevation: 0,
       leading: IconButton(
-        icon: Icon(Icons.arrow_back_ios_new_rounded,
-            size: 18.r, color: AppColors.textPrimary),
+        icon: Icon(
+          Icons.arrow_back_ios_new_rounded,
+          size: 18.r,
+          color: AppColors.textPrimary,
+        ),
         onPressed: () => Navigator.of(context).pop(),
       ),
       centerTitle: true,
@@ -146,18 +148,18 @@ class _SearchField extends StatelessWidget {
       ),
       child: TextField(
         controller: controller,
-        style: GoogleFonts.inter(
-          fontSize: 13.sp,
-          color: AppColors.textPrimary,
-        ),
+        style: GoogleFonts.inter(fontSize: 13.sp, color: AppColors.textPrimary),
         decoration: InputDecoration(
           hintText: 'Search doctors…',
           hintStyle: GoogleFonts.inter(
             fontSize: 13.sp,
             color: AppColors.subtleText,
           ),
-          prefixIcon: Icon(Icons.search_rounded,
-              size: 20.r, color: AppColors.subtleText),
+          prefixIcon: Icon(
+            Icons.search_rounded,
+            size: 20.r,
+            color: AppColors.subtleText,
+          ),
           border: InputBorder.none,
           contentPadding: EdgeInsets.symmetric(vertical: 13.h),
           isDense: true,

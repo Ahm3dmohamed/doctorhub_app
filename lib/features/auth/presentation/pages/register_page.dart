@@ -1,3 +1,4 @@
+import 'package:doctorhub_app/core/di/injection_container.dart';
 import 'package:doctorhub_app/core/themes/app_spacing.dart';
 import 'package:doctorhub_app/core/themes/colors.dart';
 import 'package:doctorhub_app/features/auth/presentation/cubit/register_cubit.dart';
@@ -23,7 +24,6 @@ class _RegisterPageState extends State<RegisterPage> {
   @override
   void initState() {
     super.initState();
-    // Trigger entry animation after first frame
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) {
         setState(() {
@@ -44,7 +44,9 @@ class _RegisterPageState extends State<RegisterPage> {
   @override
   Widget build(BuildContext context) {
     return BlocProvider<RegisterCubit>(
-      create: (_) => RegisterCubit(),
+      create: (_) => sl.isRegistered<RegisterCubit>()
+          ? sl<RegisterCubit>()
+          : RegisterCubit(),
       child: Scaffold(
         resizeToAvoidBottomInset: true,
         backgroundColor: AppColors.scaffoldBackgroundColor,

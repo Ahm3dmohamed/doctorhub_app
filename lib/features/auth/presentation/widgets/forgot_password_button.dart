@@ -12,10 +12,7 @@ class ForgotPasswordButton extends StatelessWidget {
       onTap: () {
         context.pushNamed(Routes.forgotPassword);
       },
-      child: Text(
-        'Forgot Password?',
-        style: TextStyles.font13BlueSemiBold,
-      ),
+      child: Text('Forgot Password?', style: TextStyles.font13BlueSemiBold),
     );
   }
 }

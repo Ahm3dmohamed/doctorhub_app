@@ -20,8 +20,7 @@ class ForgotPasswordPage extends StatefulWidget {
 
 class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
-  final TextEditingController _emailOrPhoneController =
-      TextEditingController();
+  final TextEditingController _emailOrPhoneController = TextEditingController();
 
   bool _isMounted = false;
 

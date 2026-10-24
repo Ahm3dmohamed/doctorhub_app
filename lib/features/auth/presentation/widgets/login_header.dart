@@ -22,9 +22,7 @@ class LoginHeader extends StatelessWidget {
         SizedBox(height: AppSpacing.s8),
         Text(
           "We're excited to have you back, can't wait to see what you've been up to since you last logged in.",
-          style: TextStyles.font14GrayRegular.copyWith(
-            height: 1.5,
-          ),
+          style: TextStyles.font14GrayRegular.copyWith(height: 1.5),
         ),
       ],
     );

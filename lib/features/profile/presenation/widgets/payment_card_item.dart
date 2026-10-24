@@ -8,10 +8,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 /// Payment gateway item card used on the Payment screen.
 class PaymentCardItem extends StatelessWidget {
-  const PaymentCardItem({
-    super.key,
-    required this.item,
-  });
+  const PaymentCardItem({super.key, required this.item});
 
   final PaymentMethodModel item;
 

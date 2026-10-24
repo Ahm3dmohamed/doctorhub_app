@@ -1,6 +1,8 @@
+import 'package:doctorhub_app/core/di/injection_container.dart';
 import 'package:doctorhub_app/core/routes/routes.dart';
 import 'package:doctorhub_app/core/themes/app_spacing.dart';
 import 'package:doctorhub_app/core/themes/colors.dart';
+import 'package:doctorhub_app/features/auth/presentation/cubit/auth_session_cubit.dart';
 import 'package:doctorhub_app/features/my_appointment/presentation/pages/my_appointment_page.dart';
 import 'package:doctorhub_app/features/home/presentation/cubit/home_cubit.dart';
 import 'package:doctorhub_app/features/home/presentation/widgets/doctor_speciality_section.dart';
@@ -56,6 +58,14 @@ class _HomeBodyContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    String userName = 'Ahmed';
+    if (sl.isRegistered<AuthSessionCubit>()) {
+      final user = sl<AuthSessionCubit>().currentUser;
+      if (user != null && user.firstName.isNotEmpty) {
+        userName = user.firstName;
+      }
+    }
+
     return SafeArea(
       child: SingleChildScrollView(
         physics: const BouncingScrollPhysics(),
@@ -65,7 +75,7 @@ class _HomeBodyContent extends StatelessWidget {
           children: [
             SizedBox(height: AppSpacing.s8),
 
-            const HomeHeader(userName: 'Ahmed'),
+            HomeHeader(userName: userName),
 
             SizedBox(height: AppSpacing.s24),
 

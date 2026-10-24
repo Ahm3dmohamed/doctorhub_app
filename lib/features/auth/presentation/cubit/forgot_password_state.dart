@@ -7,15 +7,9 @@ class ForgotPasswordState {
   final String otpCode;
   final bool isSubmitting;
 
-  const ForgotPasswordState({
-    this.otpCode = '',
-    this.isSubmitting = false,
-  });
+  const ForgotPasswordState({this.otpCode = '', this.isSubmitting = false});
 
-  ForgotPasswordState copyWith({
-    String? otpCode,
-    bool? isSubmitting,
-  }) {
+  ForgotPasswordState copyWith({String? otpCode, bool? isSubmitting}) {
     return ForgotPasswordState(
       otpCode: otpCode ?? this.otpCode,
       isSubmitting: isSubmitting ?? this.isSubmitting,

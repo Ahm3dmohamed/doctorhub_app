@@ -6,11 +6,7 @@ class CustomClickedButton extends StatelessWidget {
   final VoidCallback onPressed;
   final Widget? child;
 
-  const CustomClickedButton({
-    super.key,
-    required this.onPressed,
-    this.child,
-  });
+  const CustomClickedButton({super.key, required this.onPressed, this.child});
 
   @override
   Widget build(BuildContext context) {

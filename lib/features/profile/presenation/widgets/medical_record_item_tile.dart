@@ -6,10 +6,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 /// Timeline row widget for a medical observation or lab test record.
 class MedicalRecordItemTile extends StatelessWidget {
-  const MedicalRecordItemTile({
-    super.key,
-    required this.record,
-  });
+  const MedicalRecordItemTile({super.key, required this.record});
 
   final MedicalRecordModel record;
 

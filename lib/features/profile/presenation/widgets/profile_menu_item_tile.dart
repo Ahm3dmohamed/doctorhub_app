@@ -39,11 +39,7 @@ class ProfileMenuItemTile extends StatelessWidget {
                 color: iconBgColor,
                 borderRadius: AppRadius.border12,
               ),
-              child: Icon(
-                icon,
-                color: iconColor,
-                size: 20.r,
-              ),
+              child: Icon(icon, color: iconColor, size: 20.r),
             ),
             SizedBox(width: 16.w),
 

@@ -50,9 +50,7 @@ class AppAvatar extends StatelessWidget {
                 ? Border.all(color: borderColor!, width: borderWidth)
                 : null,
           ),
-          child: ClipOval(
-            child: _buildImage(radius),
-          ),
+          child: ClipOval(child: _buildImage(radius)),
         ),
 
         // ── Online indicator ───────────────────────────────────────────────

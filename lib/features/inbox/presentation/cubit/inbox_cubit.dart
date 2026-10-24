@@ -5,9 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 /// Cubit for the Inbox screen — manages conversation list and search filter.
 class InboxCubit extends Cubit<InboxState> {
   InboxCubit()
-      : super(
-          const InboxState(conversations: InboxMockData.conversations),
-        );
+    : super(const InboxState(conversations: InboxMockData.conversations));
 
   // ── Search ───────────────────────────────────────────────────────────────────
 

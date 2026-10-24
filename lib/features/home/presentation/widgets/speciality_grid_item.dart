@@ -10,11 +10,7 @@ class SpecialityGridItem extends StatelessWidget {
   final SpecialityModel item;
   final VoidCallback? onTap;
 
-  const SpecialityGridItem({
-    super.key,
-    required this.item,
-    this.onTap,
-  });
+  const SpecialityGridItem({super.key, required this.item, this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -45,11 +41,7 @@ class SpecialityGridItem extends StatelessWidget {
                   color: item.bgColor,
                   shape: BoxShape.circle,
                 ),
-                child: Icon(
-                  item.icon,
-                  size: 28.r,
-                  color: item.iconColor,
-                ),
+                child: Icon(item.icon, size: 28.r, color: item.iconColor),
               ),
               SizedBox(height: AppSpacing.s10),
               Text(

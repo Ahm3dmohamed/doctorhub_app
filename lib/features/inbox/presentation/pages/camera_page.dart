@@ -15,8 +15,7 @@ class CameraPage extends StatefulWidget {
   State<CameraPage> createState() => _CameraPageState();
 }
 
-class _CameraPageState extends State<CameraPage>
-    with TickerProviderStateMixin {
+class _CameraPageState extends State<CameraPage> with TickerProviderStateMixin {
   bool _isFlashOn = false;
   bool _isFrontCamera = false;
   bool _isVideoMode = false;
@@ -83,8 +82,7 @@ class _CameraPageState extends State<CameraPage>
                       icon: _isFlashOn
                           ? Icons.flash_on_rounded
                           : Icons.flash_off_rounded,
-                      onTap: () =>
-                          setState(() => _isFlashOn = !_isFlashOn),
+                      onTap: () => setState(() => _isFlashOn = !_isFlashOn),
                     ),
                     // Flip
                     _CircleControl(
@@ -129,8 +127,11 @@ class _CameraPageState extends State<CameraPage>
                           width: 48.r,
                           height: 48.r,
                           color: Colors.white24,
-                          child: Icon(Icons.photo_outlined,
-                              color: Colors.white60, size: 24.r),
+                          child: Icon(
+                            Icons.photo_outlined,
+                            color: Colors.white60,
+                            size: 24.r,
+                          ),
                         ),
                       ),
 
@@ -154,8 +155,11 @@ class _CameraPageState extends State<CameraPage>
                             color: Colors.white24,
                             shape: BoxShape.circle,
                           ),
-                          child: Icon(Icons.flip_camera_ios_outlined,
-                              color: Colors.white, size: 24.r),
+                          child: Icon(
+                            Icons.flip_camera_ios_outlined,
+                            color: Colors.white,
+                            size: 24.r,
+                          ),
                         ),
                       ),
                     ],
@@ -189,13 +193,11 @@ class _MockViewfinder extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.camera_alt_outlined,
-                size: 72.r, color: Colors.white12),
+            Icon(Icons.camera_alt_outlined, size: 72.r, color: Colors.white12),
             SizedBox(height: 16.h),
             Text(
               isFront ? 'Front Camera' : 'Back Camera',
-              style: GoogleFonts.inter(
-                  fontSize: 14.sp, color: Colors.white30),
+              style: GoogleFonts.inter(fontSize: 14.sp, color: Colors.white30),
             ),
           ],
         ),

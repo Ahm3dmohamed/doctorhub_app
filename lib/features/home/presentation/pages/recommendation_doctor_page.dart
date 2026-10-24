@@ -40,10 +40,12 @@ class _RecommendationDoctorPageState extends State<RecommendationDoctorPage> {
   void _applyFilters() {
     setState(() {
       _filtered = _allDoctors.where((doc) {
-        final matchSearch = _searchQuery.isEmpty ||
+        final matchSearch =
+            _searchQuery.isEmpty ||
             doc.name.toLowerCase().contains(_searchQuery.toLowerCase()) ||
             doc.speciality.toLowerCase().contains(_searchQuery.toLowerCase());
-        final matchSpeciality = _selectedSpeciality == 'All' ||
+        final matchSpeciality =
+            _selectedSpeciality == 'All' ||
             doc.speciality == _selectedSpeciality;
         final matchRating =
             _selectedRating == 0 || doc.rating >= _selectedRating;
@@ -147,7 +149,9 @@ class _RecommendationDoctorPageState extends State<RecommendationDoctorPage> {
                   )
                 : ListView.separated(
                     padding: EdgeInsets.symmetric(
-                        horizontal: 24.w, vertical: 8.h),
+                      horizontal: 24.w,
+                      vertical: 8.h,
+                    ),
                     itemCount: _filtered.length,
                     separatorBuilder: (_, __) =>
                         SizedBox(height: AppSpacing.s16),

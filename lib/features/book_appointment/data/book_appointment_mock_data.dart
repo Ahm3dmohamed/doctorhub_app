@@ -54,7 +54,8 @@ abstract class BookAppointmentMockData {
 
   static BookingAppointmentModel getDefaultBooking(DoctorModel? doctor) {
     return BookingAppointmentModel(
-      doctor: doctor ??
+      doctor:
+          doctor ??
           const DoctorModel(
             name: 'Dr. Randy Wigham',
             speciality: 'General',

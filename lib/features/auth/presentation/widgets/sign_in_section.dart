@@ -8,10 +8,7 @@ import 'package:flutter/material.dart';
 class SignInSection extends StatelessWidget {
   final VoidCallback? onSignInTap;
 
-  const SignInSection({
-    super.key,
-    this.onSignInTap,
-  });
+  const SignInSection({super.key, this.onSignInTap});
 
   @override
   Widget build(BuildContext context) {

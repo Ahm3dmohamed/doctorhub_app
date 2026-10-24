@@ -28,8 +28,7 @@ class AppSelectableChip extends StatelessWidget {
         curve: Curves.easeInOut,
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 9.h),
         decoration: BoxDecoration(
-          color:
-              isSelected ? AppColors.primaryColor : AppColors.inputFillColor,
+          color: isSelected ? AppColors.primaryColor : AppColors.inputFillColor,
           borderRadius: BorderRadius.circular(24.r),
           border: Border.all(
             color: isSelected

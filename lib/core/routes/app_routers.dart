@@ -98,7 +98,8 @@ class AppRouters {
 
       case Routes.recommendationDoctor:
         return MaterialPageRoute(
-            builder: (_) => const RecommendationDoctorPage());
+          builder: (_) => const RecommendationDoctorPage(),
+        );
 
       case Routes.doctorSpeciality:
         return MaterialPageRoute(builder: (_) => const DoctorSpecialityPage());
@@ -116,9 +117,7 @@ class AppRouters {
         );
 
       case Routes.myAppointments:
-        return MaterialPageRoute(
-          builder: (_) => const MyAppointmentPage(),
-        );
+        return MaterialPageRoute(builder: (_) => const MyAppointmentPage());
 
       case Routes.rescheduleAppointment:
         final appointment = settings.arguments as MyAppointmentModel?;
@@ -131,7 +130,8 @@ class AppRouters {
 
       case Routes.personalInformation:
         return MaterialPageRoute(
-            builder: (_) => const PersonalInformationPage());
+          builder: (_) => const PersonalInformationPage(),
+        );
 
       case Routes.medicalRecord:
         return MaterialPageRoute(builder: (_) => const MedicalRecordPage());
@@ -141,14 +141,14 @@ class AppRouters {
 
       case Routes.notificationSettings:
         return MaterialPageRoute(
-            builder: (_) => const NotificationSettingsPage());
+          builder: (_) => const NotificationSettingsPage(),
+        );
 
       case Routes.faq:
         return MaterialPageRoute(builder: (_) => const FaqPage());
 
       case Routes.securitySettings:
-        return MaterialPageRoute(
-            builder: (_) => const SecuritySettingsPage());
+        return MaterialPageRoute(builder: (_) => const SecuritySettingsPage());
 
       default:
         return MaterialPageRoute(

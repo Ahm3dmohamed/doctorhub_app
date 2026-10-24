@@ -39,8 +39,9 @@ class DoctorDetailsTabBar extends StatelessWidget {
                       _tabs[index],
                       style: GoogleFonts.inter(
                         fontSize: 14.sp,
-                        fontWeight:
-                            isSelected ? FontWeight.w700 : FontWeight.w500,
+                        fontWeight: isSelected
+                            ? FontWeight.w700
+                            : FontWeight.w500,
                         color: isSelected
                             ? AppColors.primaryColor
                             : AppColors.subtleText,

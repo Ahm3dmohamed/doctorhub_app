@@ -36,17 +36,9 @@ class ProfileAvatarBadge extends StatelessWidget {
           decoration: BoxDecoration(
             shape: BoxShape.circle,
             color: const Color(0xFFDCD2FD),
-            border: Border.all(
-              color: Colors.white,
-              width: borderWidth,
-            ),
+            border: Border.all(color: Colors.white, width: borderWidth),
           ),
-          child: ClipOval(
-            child: Image.asset(
-              avatarPath,
-              fit: BoxFit.cover,
-            ),
-          ),
+          child: ClipOval(child: Image.asset(avatarPath, fit: BoxFit.cover)),
         ),
 
         // Optional Edit Badge Overlay

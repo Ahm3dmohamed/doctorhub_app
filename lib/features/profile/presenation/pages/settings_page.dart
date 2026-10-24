@@ -1,7 +1,10 @@
+import 'package:doctorhub_app/core/di/injection_container.dart';
 import 'package:doctorhub_app/core/routes/routes.dart';
 import 'package:doctorhub_app/core/themes/colors.dart';
 import 'package:doctorhub_app/core/themes/styles.dart';
 import 'package:doctorhub_app/core/widgets/app_back_button.dart';
+import 'package:doctorhub_app/features/auth/domain/repositories/auth_repository.dart';
+import 'package:doctorhub_app/features/auth/presentation/cubit/auth_session_cubit.dart';
 import 'package:doctorhub_app/features/profile/presenation/widgets/settings_item_tile.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -77,13 +80,21 @@ class SettingsPage extends StatelessWidget {
                         onPressed: () => Navigator.pop(context),
                       ),
                       CupertinoDialogAction(
-                        child: Text('Logout'),
-                        onPressed: () {
-                          Navigator.pushNamedAndRemoveUntil(
-                            context,
-                            Routes.login,
-                            (route) => false,
-                          );
+                        child: const Text('Logout'),
+                        onPressed: () async {
+                          Navigator.pop(context);
+                          if (sl.isRegistered<AuthSessionCubit>()) {
+                            await sl<AuthSessionCubit>().signOut();
+                          } else if (sl.isRegistered<AuthRepository>()) {
+                            await sl<AuthRepository>().signOut();
+                          }
+                          if (context.mounted) {
+                            Navigator.pushNamedAndRemoveUntil(
+                              context,
+                              Routes.login,
+                              (route) => false,
+                            );
+                          }
                         },
                       ),
                     ],

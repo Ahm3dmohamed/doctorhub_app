@@ -186,7 +186,7 @@ The project demonstrates professional Flutter development practices including:
 
 | Chat List | Chat Conversation |
 | :---: | :---: |
-| ![Chat List](assets/images/chat.png) | ![Chat Conversation](assets/images/chat_.png) |
+| ![Chat List](assets/images/chat.png) | ![Chat Conversation](assets/images/chat_details.png) |
 
 ---
 

@@ -6,13 +6,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 /// Cubit for a single chat conversation — manages message list,
 /// gallery panel visibility, and image selection.
 class ChatCubit extends Cubit<ChatState> {
-  ChatCubit({required String conversationId, required List<MessageModel> initialMessages})
-      : super(
-          ChatState(
-            conversationId: conversationId,
-            messages: initialMessages,
-          ),
-        );
+  ChatCubit({
+    required String conversationId,
+    required List<MessageModel> initialMessages,
+  }) : super(
+         ChatState(conversationId: conversationId, messages: initialMessages),
+       );
 
   // ── Messaging ─────────────────────────────────────────────────────────────
 
@@ -39,11 +38,13 @@ class ChatCubit extends Cubit<ChatState> {
       type: MessageType.images,
       imageUrls: imageUrls,
     );
-    emit(state.copyWith(
-      messages: [...state.messages, message],
-      isGalleryOpen: false,
-      selectedImageIndices: [],
-    ));
+    emit(
+      state.copyWith(
+        messages: [...state.messages, message],
+        isGalleryOpen: false,
+        selectedImageIndices: [],
+      ),
+    );
   }
 
   void sendFileMessage({required String fileName, required String fileSize}) {
@@ -62,10 +63,12 @@ class ChatCubit extends Cubit<ChatState> {
   // ── Gallery panel ─────────────────────────────────────────────────────────
 
   void toggleGallery() {
-    emit(state.copyWith(
-      isGalleryOpen: !state.isGalleryOpen,
-      selectedImageIndices: [],
-    ));
+    emit(
+      state.copyWith(
+        isGalleryOpen: !state.isGalleryOpen,
+        selectedImageIndices: [],
+      ),
+    );
   }
 
   void closeGallery() {
